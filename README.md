@@ -53,7 +53,7 @@ Notes on decisions made during the build:
 - **Map data:** [Natural Earth](https://www.naturalearthdata.com/) (public domain): admin-0 countries (50m), land (110m), rivers and lake centerlines, lakes, populated places, geography regions (mountain ranges). Borders are illustrative and follow Natural Earth defaults.
 - **Lore:** the 195 country legends were written by the author of this project and are shown verbatim. `npm run lore:ingest` copies them byte for byte and checks it.
 - **Fonts:** Marcellus SC, IM Fell English, EB Garamond (SIL Open Font License), via [Fontsource](https://fontsource.org).
-- **Art:** every drawing (landmarks, mountains, ships, sea beasts, compass, banners, frame) is original and procedural or hand-built SVG. Landmarks were drawn from the real places' well-known silhouettes; nothing was traced.
+- **Art:** the 16 landmarks, capital banners and castle, compass rose, ships, sea serpent and whale are AI-generated illustrations (GPT Image 2.6 via DaVinci AI, paid plan), prompted and curated for one consistent hand-inked style, then cut out and integrated by hand. Mountains, rivers, roads, paper textures and the frame are original procedural drawing. Nothing was traced or copied from existing maps.
 - Landmark captions are short factual notes written for the map.
 
 ## Run locally
