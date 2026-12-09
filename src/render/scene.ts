@@ -3,6 +3,7 @@
 import { C, WASH, washCol, type Climate } from './palette';
 import { canvas, makeWashNoise } from './textures';
 import { drawPeaks } from './mountains';
+import { roadAvoid } from './roads';
 import { geoPath } from 'd3-geo';
 import type { Polygon } from 'geojson';
 import { projection, latY, lonX, type Country, type GeoData } from '../geo';
@@ -241,7 +242,13 @@ export function renderLayers(geo: GeoData, w: number, h: number, res: number, vi
   o.strokeStyle = C.riverFill;
   for (let rank = 1; rank <= maxRank; rank++) { o.lineWidth = rw(rank) / k; o.stroke(geo.rivers[rank]); }
   o.setTransform(res, 0, 0, res, 0, 0);
-  drawPeaks(o, k, view.x, view.y, lk, w, h, { maxTier: Math.max(0, (lk < 2 ? 0 : lk < 5 ? 1 : lk < 9 ? 2 : 3) - (w < 768 ? 1 : 0)), mutedExcept: state.drained ? sel : undefined });
+  const unfurled = state.drained && !!sc;
+  drawPeaks(o, k, view.x, view.y, lk, w, h, {
+    maxTier: Math.max(0, (lk < 2 ? 0 : lk < 5 ? 1 : lk < 9 ? 2 : 3) - (w < 768 && !unfurled ? 1 : 0)),
+    mutedExcept: state.drained ? sel : undefined,
+    unfurled,
+    avoid: unfurled && sc && lk > 1.5 ? roadAvoid(sc, view) : undefined,
+  });
   setBase(o);
   if (lk >= 1.6) {
     o.strokeStyle = C.borderInk;

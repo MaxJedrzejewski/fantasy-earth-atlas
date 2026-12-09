@@ -43,6 +43,26 @@ export function planRoads(c: Country, view: { k: number; x: number; y: number })
   }
 }
 
+/** Screen-space obstacles for the mountain layer in a given view: city dots and names, castle + banner, road curves. */
+export function roadAvoid(c: Country, view: { k: number; x: number; y: number }) {
+  const scr = (p: number[]): [number, number] => [p[0] * view.k + view.x, p[1] * view.k + view.y];
+  const out = { pts: [] as [number, number][], rects: [] as number[][], lines: [] as [number, number][][] };
+  if (!c.capital) return out;
+  const [cx, cy] = scr(c.capital.p);
+  const hw = c.capital.name.length * 7 + 44;
+  out.pts.push([cx, cy]);
+  out.rects.push([cx - hw, cy - 62, cx + hw, cy + 14]);
+  for (const r of roads.list) {
+    const b = scr(r.p), cc = scr(r.ctrl);
+    out.pts.push(b);
+    out.rects.push([b[0] - 4, b[1] - 10, b[0] + 12 + r.name.length * 8.4, b[1] + 8]);
+    const line: [number, number][] = [];
+    for (let i = 0; i <= 16; i++) line.push(bez([cx, cy], cc, b, i / 16));
+    out.lines.push(line);
+  }
+  return out;
+}
+
 export function clearRoads() { roads.list = []; roads.p = 0; }
 
 /** screen rects of the city labels, so realm names keep clear of them */

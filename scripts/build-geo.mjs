@@ -112,7 +112,31 @@ regions.features = regions.features.filter((f) => {
   return Math.max(...lat) > -60;
 });
 for (const f of regions.features) f.properties = { name: f.properties.NAME, rank: f.properties.SCALERANK };
-out = await ms('-i r.json -simplify 6% keep-shapes -o r.json precision=0.05', { 'r.json': regions });
+// Subtract lowlands (plains, basins, valleys) so ranges stop at the valley floor: the Po plain, the Central Valley,
+// the Tarim and Sichuan basins. NE has no Po plain, so a hand-drawn one comes from lowland-overrides.json.
+const LOWLAND = new Set(['Plain', 'Lowland', 'Basin', 'Valley']);
+// too coarse: these would erase real massifs (Aïr in the Sahel, Ruwenzori in the Rift)
+const KEEP_LOWLAND = /^(SAHEL|GREAT RIFT VALLEY)$/;
+const lowOverrides = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/lowland-overrides.json'), 'utf8'));
+const lows = {
+  type: 'FeatureCollection',
+  features: [
+    ...read('ne_10m_geography_regions_polys').features.filter((f) => LOWLAND.has(f.properties.FEATURECLA) && !KEEP_LOWLAND.test(f.properties.NAME)),
+    ...lowOverrides.features.map((o) => ({ type: 'Feature', properties: { NAME: o.name }, geometry: { type: 'Polygon', coordinates: [o.ring] } })),
+  ].map((f) => ({ type: 'Feature', properties: { name: f.properties.NAME }, geometry: f.geometry })),
+};
+const areaOf = (fc) => new Map(fc.features.filter((f) => f.geometry).map((f) => [f.properties.name, geoArea(rewind(f.geometry))]));
+out = await ms('-i r.json -simplify 6% keep-shapes -o r.json', { 'r.json': regions });
+regions.features = JSON.parse(out['r.json']).features;
+const before = areaOf(regions);
+out = await ms('-i r.json -i lows.json -erase lows target=r -o r.json', { 'r.json': regions, 'lows.json': lows });
+regions.features = JSON.parse(out['r.json']).features;
+const after = areaOf(regions);
+for (const [n, a] of before) {
+  const b = after.get(n) ?? 0;
+  if (b < a * 0.995) console.log('  lowland erase:', n.padEnd(26), `${Math.round((1 - b / a) * 100)}% removed`);
+}
+out = await ms('-i r.json -o r.json precision=0.05', { 'r.json': regions });
 const rangesOut = JSON.parse(out['r.json']).features
   .filter((f) => f.geometry)
   .map((f) => ({ n: f.properties.name, r: f.properties.rank, g: rewind(f.geometry) }));

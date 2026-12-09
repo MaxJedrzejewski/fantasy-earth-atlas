@@ -85,10 +85,10 @@ export async function openRealm(iso: string, click?: [number, number]) {
   app.old = snapshot();
   app.oldAlpha = 1;
   const scene: SceneState = { selected: iso, drained: true };
+  planRoads(c, to); // before rendering: the peaks keep clear of the roads
   app.base = worldLayers(scene);
   app.main = viewLayers(to, scene);
   setPerimeter(iso, geoPath(projection).measure(c.feature));
-  planRoads(c, to);
   app.scene = scene;
   const center = c.capital && c.capital.p[0] >= c.main[0] - 2 && c.capital.p[0] <= c.main[2] + 2 && c.capital.p[1] >= c.main[1] - 2 && c.capital.p[1] <= c.main[3] + 2 ? c.capital.p : c.label;
   const diag = Math.max(...[[c.main[0], c.main[1]], [c.main[2], c.main[1]], [c.main[0], c.main[3]], [c.main[2], c.main[3]]].map(([x, y]) => Math.hypot(x - center[0], y - center[1]))) * 1.18;

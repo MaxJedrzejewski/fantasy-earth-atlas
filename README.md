@@ -1,6 +1,6 @@
 # The Painted Atlas of Earth
 
-![The Netherlands unfurled: painted green on bare parchment, a gilt Amsterdam banner, and its legend on a torn page](docs/hero.jpg)
+![Italy unfurled: painted ochre on bare parchment, the Alps and Apennines as inked ridge bands, gold roads from the Rome banner, and its legend on a torn page](docs/hero.jpg)
 
 **Live:** https://fantasy-earth-atlas.vercel.app
 
@@ -45,6 +45,7 @@ Notes on decisions made during the build:
 - **Landmarks are DOM buttons with inline SVG**, not rasterised canvas sprites as the brief suggested. They sit under the same paper-multiply and grain overlays, so they still pick up the paper texture, and this gives hover lift, sepia drain and the stamp animation for free.
 - **The sea is a screen-space layer** behind a transparent-sea map canvas, which keeps the hatching in screen space (it never scales with zoom) and makes it drift with a single CSS animation.
 - **Paint bleed** clips a pre-rendered wash of the selected country with a 64-vertex noisy polar blob each frame, so only one clip and one `drawImage` happen per frame during the hero moment.
+- **Mountains are ridge rows, not a carpet.** Peaks are Poisson-disc anchors with ±35% jittered spacing, biased toward each range's medial axis (distance to the range edge), and each anchor grows a short row of 2–4 glyphs laid along the range. Row offsets are stored in glyph widths, so a row keeps its shape at every zoom. Glyphs are capped at 22px (18px Unfurled), and finer tiers only appear while their rows still sit apart on screen. Lowlands (Natural Earth plains, basins and valleys, plus a hand-drawn Po–Venetian plain in `scripts/lowland-overrides.json`) are erased from the range mask at build time. When a realm is Unfurled, its peaks keep clear of the city dots, castle, banner and roads, and are composited at 75% so the wash shows through.
 - Lake and mountain-range polygons from Natural Earth come out of mapshaper with inverted ring winding for d3's spherical math; the build script rewinds them.
 
 ## Data, content and credits
