@@ -39,8 +39,9 @@ try {
   for (const f of files) {
     const p = path.join(ROOT, f);
     if (!fs.existsSync(p) || fs.statSync(p).size > 5e6) continue;
-    const s = fs.readFileSync(p, 'utf8');
-    if (banned.test(s) || banned.test(f)) fail(`banned word in ${f}`);
+    if (banned.test(f)) fail(`banned word in ${f}`);
+    if (/\.(webp|png|jpe?g|gif|ico|woff2?)$/i.test(f)) continue; // binary: random bytes can spell a short word
+    if (banned.test(fs.readFileSync(p, 'utf8'))) fail(`banned word in ${f}`);
   }
 } catch { /* not a git checkout (e.g. some CI): skip */ }
 
