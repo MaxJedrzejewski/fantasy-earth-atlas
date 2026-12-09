@@ -15,8 +15,6 @@ let onActivate: (l: Landmark, el: LmEl) => void = () => {};
 let onHover: (l: Landmark | null, el?: LmEl) => void = () => {};
 let lastKey = '';
 export const lmState = { revealed: false };
-/** landmark rects banners must avoid (all but Giza) */
-export const lmRects: Rect[] = [];
 
 export function initLandmarks(container: HTMLElement, act: typeof onActivate, hov: typeof onHover) {
   layer = container;
@@ -63,18 +61,23 @@ export function updateLandmarks(force = false) {
   const maxMul = app.mobile ? 50 / 27 : 66 / 36;
   const size = baseSize * Math.min(maxMul, Math.max(1, k ** 0.35));
   const rects: Rect[] = [];
-  lmRects.length = 0;
   for (const el of lmEls) {
     let [x, y] = toScreen(el.p);
     let show = x > -60 && x < app.W + 60 && y > -60 && y < app.H + 80;
     if (app.mobile && L === 0 && k < 1.8 && !MOBILE_Z0.has(el.lm.id)) show = false;
-    let off = false;
+    let off = false, ox = 0, oy = 0;
     const sel = app.scene.selected === el.lm.iso3;
     const r = (): Rect => [x - size * 0.42, y - size * 0.8, x + size * 0.42, y + size * 0.05];
-    // Z2: landmarks stay; banners yield to them. Giza (12 km from Cairo) steps aside instead.
-    if (show && (L === 2 || sel) && el.lm.offsetNearCapital) {
-      const hitB = bannerRects.find((b) => inter(b.rect, r()));
-      if (hitB) { off = true; x -= 18 * 1.2; y += 18; }
+    // Z2: capital banners win. A landmark under a banner steps aside on a short leader line.
+    if (show && (L === 2 || sel) && bannerRects.some((b) => inter(b.rect, r()))) {
+      const x0 = x, y0 = y;
+      const tries: [number, number][] = [[-22, 18], [22, 18], [-26, 30], [26, 30], [0, 34], [-34, 4], [34, 4]];
+      let pick = tries[0];
+      for (const t of tries) {
+        x = x0 + t[0]; y = y0 + t[1];
+        if (!bannerRects.some((b) => inter(b.rect, r()))) { pick = t; break; }
+      }
+      off = true; [ox, oy] = pick; x = x0 + ox; y = y0 + oy;
     }
     el.x = x; el.y = y; el.size = size;
     if (show !== el.shown) { el.btn.style.visibility = show ? 'visible' : 'hidden'; el.shown = show; }
@@ -83,12 +86,11 @@ export function updateLandmarks(force = false) {
     el.btn.style.width = el.btn.style.height = `${size}px`;
     el.leader.style.display = off ? 'block' : 'none';
     if (off) {
-      const dx = 18 * 1.2, dy = -18;
+      const dx = -ox, dy = -oy;
       el.leader.style.width = `${Math.hypot(dx, dy)}px`;
       el.leader.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
     }
     rects.push(r());
-    if (!el.lm.offsetNearCapital) lmRects.push(r());
   }
   obstacles.landmarks = rects;
 }

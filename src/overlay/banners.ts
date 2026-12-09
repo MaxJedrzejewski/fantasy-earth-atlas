@@ -3,7 +3,6 @@ import { gsap } from 'gsap';
 import { app, lk, level, toScreen } from '../app';
 import { obstacles, type Rect } from '../render/labels';
 import { ART, type Country } from '../geo';
-import { lmRects } from './landmarks';
 
 const NS = 'http://www.w3.org/2000/svg';
 const H = 22;
@@ -117,7 +116,7 @@ export function updateBanners(force = false) {
     const b = getBanner(c);
     const hw = (b.W / 2 + 16) * s;
     const rect: Rect = [x - hw, y - (H + 26) * s, x + hw, y + 2];
-    if (c.iso3 !== sel && (rects.some((r) => inter(r.rect, rect)) || lmRects.some((r) => inter(r, rect)))) continue;
+    if (c.iso3 !== sel && rects.some((r) => inter(r.rect, rect))) continue;
     rects.push({ iso: c.iso3, rect });
     want.add(c.iso3);
     b.el.style.transform = `translate(${x}px, ${y}px) translate(calc(-1 * var(--ox)), calc(-1 * var(--oy))) scale(${s})`;
