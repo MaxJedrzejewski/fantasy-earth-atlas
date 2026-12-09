@@ -6,7 +6,7 @@ import type { GeoData } from '../geo';
 import { latY } from '../geo';
 
 const VARIANTS = 18;
-const SIZES = [9, 13, 18, 25, 32]; // glyph widths in CSS px
+const SIZES = [9, 12, 16, 22, 30, 40]; // glyph widths in CSS px
 
 interface Atlas { size: number; cell: number; img: HTMLCanvasElement; muted: HTMLCanvasElement }
 let atlases: Atlas[] = [];
@@ -125,49 +125,57 @@ export let peaks: Peak[] = [];
 
 const SNOWY = /Himalaya|Karakoram|Alps|Andes|Alaska|Caucasus|Pamir|Hindu Kush|Kunlun|Tian|Elias|Coast Mountains|Rocky/i;
 
+/**
+ * Hierarchical Poisson-disc sampling across all ranges at once (overlapping range polygons no longer double the
+ * density). Tier 0 (world view) is sparse enough that 11px glyphs overlap into ridge rows; tiers 1–2 fill in.
+ * Points must sit on land and inside a realm, so nothing floats in the sea.
+ */
+const SPACING = [8.5, 5, 3.1, 2.1];
+const MAX_RANK = [3, 4, 9, 9]; // world view shows only the great ranges // base units per tier
+
 export function placePeaks(geo: GeoData) {
   const ctx = canvas(2, 2).getContext('2d')!;
   const r = rng(99);
-  const d = 2.9; // spacing in base units
   const pts: Peak[] = [];
   const y55 = latY(55);
-  for (const range of geo.ranges) {
-    const [x0, y0, x1, y1] = range.bbox;
-    if (x1 - x0 > 1500) continue; // antimeridian-wrapped artefacts
-    const cell = d / Math.SQRT2;
-    const gw = Math.ceil((x1 - x0) / cell) + 1, gh = Math.ceil((y1 - y0) / cell) + 1;
-    const grid = new Int32Array(gw * gh).fill(-1);
-    const local: [number, number][] = [];
-    const tries = Math.ceil(((x1 - x0) * (y1 - y0)) / (d * d)) * 3;
-    for (let t = 0; t < tries; t++) {
-      const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0);
-      if (!ctx.isPointInPath(range.path, x, y)) continue;
-      const gx = Math.floor((x - x0) / cell), gy = Math.floor((y - y0) / cell);
-      let ok = true;
-      for (let yy = Math.max(0, gy - 2); yy <= Math.min(gh - 1, gy + 2) && ok; yy++)
-        for (let xx = Math.max(0, gx - 2); xx <= Math.min(gw - 1, gx + 2); xx++) {
-          const i = grid[yy * gw + xx];
-          if (i >= 0 && (local[i][0] - x) ** 2 + (local[i][1] - y) ** 2 < d * d) { ok = false; break; }
-        }
-      if (!ok) continue;
-      grid[gy * gw + gx] = local.length;
-      local.push([x, y]);
+  const cell = SPACING[0];
+  const hash = new Map<number, number[]>();
+  const key = (gx: number, gy: number) => gy * 4096 + gx;
+  const free = (x: number, y: number, d: number) => {
+    const gx = Math.floor(x / cell), gy = Math.floor(y / cell);
+    for (let yy = gy - 1; yy <= gy + 1; yy++) for (let xx = gx - 1; xx <= gx + 1; xx++) {
+      for (const i of hash.get(key(xx, yy)) ?? []) if ((pts[i].x - x) ** 2 + (pts[i].y - y) ** 2 < d * d) return false;
     }
-    const snowy = SNOWY.test(range.name);
-    for (const [x, y] of local) {
-      pts.push({ x, y, v: Math.floor(r() * VARIANTS), s: 0.8 + r() * 0.45, snow: (snowy && r() < 0.75) || y < y55, tier: 2, iso3: null });
-    }
-  }
-  // tiers: every 4th -> 0, every 2nd -> 1
-  pts.forEach((p, i) => { p.tier = i % 6 === 0 ? 0 : i % 3 === 0 ? 1 : 2; });
-  // owning country (for desaturating neighbours in the Unfurled state)
-  for (const p of pts) {
+    return true;
+  };
+  const owner = (x: number, y: number) => {
     for (const c of geo.countries) {
-      if (p.x < c.bbox[0] || p.x > c.bbox[2] || p.y < c.bbox[1] || p.y > c.bbox[3]) continue;
-      if (ctx.isPointInPath(c.path, p.x, p.y)) { p.iso3 = c.iso3; break; }
+      if (x < c.bbox[0] || x > c.bbox[2] || y < c.bbox[1] || y > c.bbox[3]) continue;
+      if (ctx.isPointInPath(c.path, x, y)) return c.iso3;
     }
-  }
-  pts.sort((a, b) => a.y - b.y);
+    return null;
+  };
+  const ranges = geo.ranges.filter((g) => g.bbox[2] - g.bbox[0] < 1500); // antimeridian-wrapped artefacts
+  SPACING.forEach((d, tier) => {
+    for (const range of ranges) {
+      if (range.rank > MAX_RANK[tier]) continue;
+      const [x0, y0, x1, y1] = range.bbox;
+      const snowy = SNOWY.test(range.name);
+      const tries = Math.ceil(((x1 - x0) * (y1 - y0)) / (d * d)) * 4;
+      for (let t = 0; t < tries; t++) {
+        const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0);
+        if (!ctx.isPointInPath(range.path, x, y) || !free(x, y, d)) continue;
+        const iso3 = owner(x, y);
+        if (!iso3) continue;
+        const i = pts.length;
+        pts.push({ x, y, v: Math.floor(r() * VARIANTS), s: 0.85 + r() * 0.35, snow: (snowy && r() < 0.75) || y < y55, tier, iso3 });
+        const k = key(Math.floor(x / cell), Math.floor(y / cell));
+        const b = hash.get(k);
+        if (b) b.push(i); else hash.set(k, [i]);
+      }
+    }
+  });
+  pts.sort((a, b) => a.y - b.y); // back to front: rows overlap downward
   peaks = pts;
 }
 
@@ -176,7 +184,9 @@ export function drawPeaks(
   ctx: CanvasRenderingContext2D, scale: number, tx: number, ty: number, lk: number, W: number, H: number,
   opts: { maxTier: number; mutedExcept?: string | null; only?: string },
 ) {
-  const w = 9 * glyphScale * Math.min(3.2, Math.max(1, lk ** 0.45));
+  // 11px ridges at world view, growing with zoom; about 1.4x larger by Z2
+  const grow = 1 + 0.4 * Math.min(1, Math.max(0, (lk - 2) / 3));
+  const w = 11 * glyphScale * Math.min(2, Math.max(1, lk ** 0.38)) * grow;
   let atlas = atlases[atlases.length - 1];
   for (const a of atlases) if (a.size >= w * 0.92) { atlas = a; break; }
   const dpr = dprUsed;

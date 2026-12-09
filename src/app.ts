@@ -7,6 +7,7 @@ import { renderLayers, type Layers, type SceneState, type View } from './render/
 import { buildAtlases, setGlyphScale } from './render/mountains';
 import { canvas } from './render/textures';
 import { C, WASH } from './render/palette';
+import { drawRoads } from './render/roads';
 
 export interface Blob { cx: number; cy: number; r: number; t: number; seed: number }
 
@@ -88,9 +89,19 @@ function measure() {
   setGlyphScale(Math.min(1, Math.max(0.6, Math.sqrt((BW * app.fit) / 1440))) * (app.mobile ? 0.85 : 1));
 }
 
+/** max logical zoom (tiny realms are framed up to this) */
+export const MAX_K = 40;
+let wide = false;
+const extentX = () => (wide ? BW * 0.4 : 0);
 function applyExtents() {
   const pad = BH * 0.16;
-  app.zoom.scaleExtent([app.fit, app.fit * 22]).translateExtent([[0, -pad], [BW, BH + pad]]).extent([[0, 0], [app.W, app.H]]);
+  app.zoom.scaleExtent([app.fit, app.fit * MAX_K]).translateExtent([[-extentX(), -pad], [BW + extentX(), BH + pad]]).extent([[0, 0], [app.W, app.H]]);
+}
+/** While a realm is open the camera may sit past the map edge (Russia next to the lore page). */
+export function setWideExtent(on: boolean) {
+  if (wide === on) return;
+  wide = on;
+  applyExtents();
 }
 
 /** Build a view that centres base point c at logical zoom k (in the given screen box). */
@@ -106,7 +117,7 @@ export function setView(v: View, prog = true) {
 }
 /** the actual (constrained) view d3-zoom would settle on */
 export function constrain(v: View): View {
-  const t = app.zoom.constrain()(zoomIdentity.translate(v.x, v.y).scale(v.k), [[0, 0], [app.W, app.H]], [[0, -BH * 0.16], [BW, BH * 1.16]]);
+  const t = app.zoom.constrain()(zoomIdentity.translate(v.x, v.y).scale(v.k), [[0, 0], [app.W, app.H]], [[-extentX(), -BH * 0.16], [BW + extentX(), BH * 1.16]]);
   return { k: t.k, x: t.x, y: t.y };
 }
 
@@ -236,6 +247,7 @@ export function composite() {
     c.globalAlpha = 1;
   }
   if (sel && app.gild > 0) drawGilt(c, sel);
+  if (sel) drawRoads(c, sel);
   const hv = app.hover && app.hover !== app.scene.selected ? app.geo.byIso.get(app.hover) : undefined;
   if (hv && !app.locked) {
     c.save();

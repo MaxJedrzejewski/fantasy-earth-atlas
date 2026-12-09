@@ -1,7 +1,7 @@
 // Canvas mirror of src/styles/tokens.css.
 export const C = {
   parch100: '#ecdcae', parch200: '#ddc38c', parch300: '#c9a466', parch400: '#ad8445',
-  parchBurn: '#6b4520', parchChar: '#2e1a09', landBare: '#c39a55',
+  parchBurn: '#6b4520', parchChar: '#2e1a09', landBare: '#cdb98f',
   sea300: '#93a39c', sea400: '#7d8f8c', sea500: '#66787a', seaHatch: '#3f4c4a', shoreHalo: '#b8bfac',
   washEdge: '#2f3d12',
   riverFill: '#b9c3bd', riverEdge: '#56645f', lakeFill: '#c2cbc4',
@@ -23,3 +23,12 @@ export const WASH: Record<Climate, [string, string]> = {
   highland: ['#9a7a45', '#b8955a'],
   polar: ['#cfd0be', '#e6e6d8'],
 };
+
+/** Washes pushed a little more saturated for the selected realm, so pale climates still read against drained paper. */
+export const WASH_SEL: Partial<Record<Climate, [string, string]>> = {
+  arid: ['#e0c27a', '#f0d898'],
+  mediterranean: ['#d4962a', '#e8b448'],
+  steppe: ['#bca52e', '#d6c050'],
+  polar: ['#d8d8c0', '#f0eee0'],
+};
+export const washCol = (cl: Climate, i: 0 | 1, sel = false) => (sel && WASH_SEL[cl]?.[i]) || WASH[cl][i];

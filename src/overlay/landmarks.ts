@@ -72,7 +72,7 @@ export function updateLandmarks(force = false) {
     const sel = app.scene.selected === el.lm.iso3;
     const r = (): Rect => [x - size * 0.42, y - size * 0.8, x + size * 0.42, y + size * 0.05];
     // Z2: landmarks stay; banners yield to them. Giza (12 km from Cairo) steps aside instead.
-    if (show && L === 2 && !sel && el.lm.offsetNearCapital) {
+    if (show && (L === 2 || sel) && el.lm.offsetNearCapital) {
       const hitB = bannerRects.find((b) => inter(b.rect, r()));
       if (hitB) { off = true; x -= 18 * 1.2; y += 18; }
     }

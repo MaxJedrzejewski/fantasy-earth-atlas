@@ -40,7 +40,7 @@ export interface GeoData {
   borders: Path2D;
   rivers: Path2D[]; // index = scalerank (1..6)
   lakes: Path2D;
-  ranges: { name: string; path: Path2D; bbox: number[]; poly: [number, number][][] }[];
+  ranges: { name: string; rank: number; path: Path2D; bbox: number[]; poly: [number, number][][] }[];
   cities: { iso3: string; name: string; p: [number, number]; pop: number }[];
   introCoast: string; // SVG path in base coords (110m)
 }
@@ -119,7 +119,7 @@ export async function loadGeo(introCoast: string): Promise<GeoData> {
       const polys = r.g.type === 'Polygon' ? [r.g.coordinates] : r.g.coordinates;
       const proj = polys.map((rings) => rings[0].map(([lo, la]) => project(lo, la)));
       const b = gp.bounds(r.g);
-      return { name: r.n, path: toPath2D(r.g), bbox: [b[0][0], b[0][1], b[1][0], b[1][1]], poly: proj };
+      return { name: r.n, rank: r.r, path: toPath2D(r.g), bbox: [b[0][0], b[0][1], b[1][0], b[1][1]], poly: proj };
     }),
     cities: cities.map((c) => ({ iso3: c.iso3, name: c.name, p: project(c.lon, c.lat), pop: c.pop })),
     introCoast,

@@ -103,7 +103,14 @@ fs.writeFileSync(path.join(OUT, 'lakes.json'), JSON.stringify(lakesOut));
 
 // ---------- mountain ranges ----------
 const regions = read('ne_10m_geography_regions_polys');
-regions.features = regions.features.filter((f) => f.properties.FEATURECLA === 'Range/mtn');
+// Only ranges that read as mountains on a painted map: no plateaus, uplands, low hills or Antarctica.
+const NOT_MOUNTAINS = /^(S\.|Serra|Cuchilla|Chapada)|GUIANA HIGHLANDS|Guinea Highlands|Chaîne des Mongos|Witwatersrand|Hardanger|Birch Mts|Caribou Mts|Mogollon|Ardennes|Harz|Black Hills|Ouachita|Jabal bin Ghunaymah|Hamersley|Darling|Vindhya|Satpura|Central Highlands|Hentiyn|Tumuc|Wilhelmina|Lesser Khingan|Muchinga|Khasi|Chin Hills|Naga Hills|Böhmerwald|Erzgebirge|Sudetes|Vosges|Jura|Cambrian|Grampian|Marrah|Inyanga|Mbang|Lebombo|Loma|Salt Ra|Khasi|Selwyn Ra|Gregory|Groot Karasberge|Tuwayq|Hadhramaut|Al Jabal al Akhdar|Vatnaj|Blue Mts|Ogo Mts|Front Range|Siwalik/i;
+regions.features = regions.features.filter((f) => {
+  const p = f.properties;
+  if (p.FEATURECLA !== 'Range/mtn' || NOT_MOUNTAINS.test(p.NAME)) return false;
+  const lat = f.geometry.coordinates.flat(3).filter((x, i) => i % 2 === 1);
+  return Math.max(...lat) > -60;
+});
 for (const f of regions.features) f.properties = { name: f.properties.NAME, rank: f.properties.SCALERANK };
 out = await ms('-i r.json -simplify 6% keep-shapes -o r.json precision=0.05', { 'r.json': regions });
 const rangesOut = JSON.parse(out['r.json']).features
@@ -133,10 +140,25 @@ for (const id of [...allIso].sort()) {
 }
 fs.writeFileSync(path.join(OUT, 'capitals.json'), JSON.stringify(capitals));
 
-// ---------- secondary cities (pop >= 1M, for Z2 dots and roads) ----------
-const cities = places
-  .filter((p) => p.pop_max >= 1_000_000 && p.adm0cap !== 1)
-  .map((p) => ({ iso3: REMAP[p.adm0_a3] ?? p.adm0_a3, name: p.name, lon: round(p.longitude, 3), lat: round(p.latitude, 3), pop: p.pop_max }));
+// ---------- secondary cities (the 4 largest per country, for the Unfurled roads) ----------
+const capIso = new Map(capitals.map((c) => [c.iso3, c]));
+const perIso = new Map();
+for (const p of places.filter((p) => p.adm0cap !== 1 && p.pop_max >= 100_000 && p.featurecla !== 'Admin-0 capital alt').sort((a, b) => b.pop_max - a.pop_max)) {
+  const id = REMAP[p.adm0_a3] ?? p.adm0_a3;
+  const cap = capIso.get(id);
+  // skip suburbs of the capital (Giza next to Cairo) and twins of a bigger city already chosen
+  const near = (a, lon, lat, d) => Math.hypot(a.lon - lon, (a.lat - lat) * 1.3) < d;
+  if (cap && near(cap, p.longitude, p.latitude, 0.6)) continue;
+  const list = perIso.get(id) ?? [];
+  if (list.some((c) => c.name === p.name || near(c, p.longitude, p.latitude, 0.4))) continue;
+  list.push({ iso3: id, name: p.name.replace(/\s+/g, ' '), lon: round(p.longitude, 3), lat: round(p.latitude, 3), pop: p.pop_max });
+  perIso.set(id, list);
+}
+const cities = [];
+for (const list of perIso.values()) {
+  list.sort((a, b) => b.pop - a.pop);
+  cities.push(...list.slice(0, 4));
+}
 fs.writeFileSync(path.join(OUT, 'cities.json'), JSON.stringify(cities));
 
 for (const f of fs.readdirSync(OUT)) console.log(f.padEnd(28), (fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0), 'KB');

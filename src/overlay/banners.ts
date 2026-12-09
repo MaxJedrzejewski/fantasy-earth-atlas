@@ -37,7 +37,7 @@ const castlePath = (x: number, y: number) => {
 };
 
 function make(c: Country): Banner {
-  const name = c.capital!.name;
+  const name = c.capital?.name ?? '';
   const T = textW(name);
   const W = T + 20;
   const el = document.createElement('div');
@@ -122,7 +122,8 @@ export function updateBanners(force = false) {
     consider.push(...list);
   }
   for (const c of consider) {
-    const [x, y] = toScreen(c.capital!.p);
+    if (!c.capital) continue;
+    const [x, y] = toScreen(c.capital.p);
     if (x < -150 || x > app.W + 150 || y < -60 || y > app.H + 80) continue;
     const b = getBanner(c);
     const hw = (b.W / 2 + 16) * s;
@@ -150,6 +151,7 @@ export function updateBanners(force = false) {
 
 /** The Unfurling: banner unrolls from two touching rolled ends, then the castle drops in. */
 export function unroll(tl: gsap.core.Timeline, c: Country, at: number) {
+  if (!c.capital) return; // territories without a seat of power get no banner
   const b = getBanner(c);
   const st = { p: 0 };
   tl.add(() => { bannerAnim.iso = c.iso3; setProgress(b, 0.001); b.el.style.display = 'block'; gsap.set(b.el, { opacity: 1 }); gsap.set(b.castle, { opacity: 0 }); }, at - 0.01);

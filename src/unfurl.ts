@@ -4,7 +4,7 @@ import { gsap } from 'gsap';
 import { CustomEase } from 'gsap/CustomEase';
 import { interpolateZoom } from 'd3-interpolate';
 import { geoPath } from 'd3-geo';
-import { app, lk, setView, constrain, viewAt, snapshot, worldLayers, viewLayers, setPerimeter, renderAll } from './app';
+import { app, lk, setView, constrain, viewAt, setWideExtent, MAX_K, snapshot, worldLayers, viewLayers, setPerimeter, renderAll } from './app';
 import { projection, BW, BH, landmarks } from './geo';
 import type { View, SceneState } from './render/scene';
 import { setDrained, stampLift, lmEls } from './overlay/landmarks';
@@ -12,6 +12,7 @@ import { unroll, rollUp, updateBanners } from './overlay/banners';
 import { pin, unpin } from './overlay/caption';
 import { fill, pageIn, pageOut, writeInk, swapOut, swapIn, loreState } from './ui/lore';
 import { invalidateLabels } from './render/labels';
+import { planRoads, clearRoads, roads } from './render/roads';
 import type { Landmark } from './types/landmark';
 
 gsap.registerPlugin(CustomEase);
@@ -38,21 +39,19 @@ const fromCW = ([cx, cy, w]: number[]): View => { const k = app.W / w; return { 
 
 /** Fit box for the Unfurled country: left of the page on desktop, top 46% on mobile. */
 function fitBox() {
-  if (app.W < 768) return { x: 0, y: 0, w: app.W, h: app.H * 0.46 };
-  if (app.W < 1024) return { x: 0, y: 0, w: app.W - 400, h: app.H };
-  return { x: 0, y: 0, w: app.W - 460, h: app.H };
+  if (app.W < 768) return { x: 16, y: 56, w: app.W - 32, h: app.H * 0.46 - 72 };
+  const page = app.W < 1024 ? 400 : 460;
+  return { x: 32, y: 32, w: app.W - page - 64, h: app.H - 64 };
 }
 
+/** One fit for click, Seek and neighbour travel: the largest polygon, 12% padding, logical zoom <= MAX_K. */
 export function targetView(iso: string): View {
   const c = app.geo.byIso.get(iso)!;
   const box = fitBox();
   const [x0, y0, x1, y1] = c.main;
   const bw = Math.max(0.01, x1 - x0) * 1.24, bh = Math.max(0.01, y1 - y0) * 1.24;
-  let k = Math.min(box.w / bw, box.h / bh) / app.fit;
-  let center: [number, number] = [(x0 + x1) / 2, (y0 + y1) / 2];
-  if (k > 18) { k = 14; if (c.capital) center = c.capital.p; }
-  k = Math.max(1, k);
-  return constrain(viewAt(center, k, box));
+  const k = Math.max(1, Math.min(MAX_K * 0.9, Math.min(box.w / bw, box.h / bh) / app.fit));
+  return viewAt([(x0 + x1) / 2, (y0 + y1) / 2], k, box);
 }
 
 function camera(tl: gsap.core.Timeline, to: View, dur: number, at = 0) {
@@ -79,6 +78,7 @@ export async function openRealm(iso: string, click?: [number, number]) {
   const prev = app.scene.selected;
   if (!prev) { savedView = { ...app.view }; returnFocus = document.activeElement as HTMLElement; }
   const c = app.geo.byIso.get(iso)!;
+  setWideExtent(true);
   const to = targetView(iso);
   await nextFrame();
   // render the destination: drained world + the target view
@@ -88,6 +88,7 @@ export async function openRealm(iso: string, click?: [number, number]) {
   app.base = worldLayers(scene);
   app.main = viewLayers(to, scene);
   setPerimeter(iso, geoPath(projection).measure(c.feature));
+  planRoads(c, to);
   app.scene = scene;
   const center = c.capital && c.capital.p[0] >= c.main[0] - 2 && c.capital.p[0] <= c.main[2] + 2 && c.capital.p[1] >= c.main[1] - 2 && c.capital.p[1] <= c.main[3] + 2 ? c.capital.p : c.label;
   const diag = Math.max(...[[c.main[0], c.main[1]], [c.main[2], c.main[1]], [c.main[0], c.main[3]], [c.main[2], c.main[3]]].map(([x, y]) => Math.hypot(x - center[0], y - center[1]))) * 1.18;
@@ -105,6 +106,7 @@ export async function openRealm(iso: string, click?: [number, number]) {
       app.old = null; app.blob = null; app.wet = 0; app.gild = 1;
       app.locked = false; busy = false; app.dirty = true;
       updateBanners(true);
+      invalidateLabels();
       document.getElementById('live')!.textContent = `${c.realm.title} opened.`;
     },
   });
@@ -120,7 +122,9 @@ export async function openRealm(iso: string, click?: [number, number]) {
     tl.to(app, { wet: 0, duration: 0.25 }, 1.6);
     tl.to(app, { gild: 1, duration: 0.6, ease: 'power2.inOut' }, 0.9);
   }
-  unroll(tl, c, 1.15);
+  if (c.capital) unroll(tl, c, 1.15);
+  if (app.reduced) tl.add(() => { roads.p = 1; }, 0.6);
+  else tl.to(roads, { p: 1, duration: 0.4, ease: 'power1.inOut' }, 1.4);
   if (c.realm.landmark) tl.add(() => stampLift(iso), 1.2);
   if (prev && loreState.open) {
     swapOut(tl);
@@ -140,7 +144,9 @@ export async function closeRealm(toView?: View) {
   const sel = app.geo.byIso.get(app.scene.selected)!;
   rollUp(sel);
   pageOut();
+  clearRoads();
   await nextFrame();
+  setWideExtent(false);
   const to = constrain(toView ?? savedView ?? viewAt([BW / 2, BH / 2], 1));
   app.old = snapshot();
   app.oldAlpha = 1;

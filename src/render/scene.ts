@@ -1,6 +1,6 @@
 // Renders the static map layers for one view + state into offscreen canvases.
 // under = halo, land washes, lakes · wash = the selected realm's paint (Unfurled only) · over = rivers, peaks, borders, coast.
-import { C, WASH } from './palette';
+import { C, WASH, washCol, type Climate } from './palette';
 import { canvas, makeWashNoise } from './textures';
 import { drawPeaks } from './mountains';
 import { geoPath } from 'd3-geo';
@@ -29,15 +29,72 @@ function northPath(c: Country, lat: number) {
   return p;
 }
 
-function washFill(ctx: CanvasRenderingContext2D, c: Country, hi = false): string | CanvasGradient {
-  const r = c.realm;
-  const i = hi ? 1 : 0;
-  if (!r.bands) return WASH[r.climate][i];
-  const { axis, stops } = r.bands;
-  const pos = stops.map(([d]) => (axis === 'lat' ? latY(d) : lonX(d)));
-  const a = pos[0], b = pos[pos.length - 1];
-  const g = axis === 'lat' ? ctx.createLinearGradient(0, a, 0, b) : ctx.createLinearGradient(a, 0, b, 0);
-  stops.forEach(([, cl], k) => g.addColorStop((pos[k] - a) / (b - a), WASH[cl][i]));
+/** Flat colour for un-banded realms (banded ones are painted by paintBands). */
+function washFill(c: Country, hi = false, sel = false): string {
+  return washCol(c.realm.climate, hi ? 1 : 0, sel);
+}
+
+/** Climate bands: base colour, then each later climate as a wavy, blurred region. Blur first, clip to the realm after. */
+function paintBands(ctx: CanvasRenderingContext2D, c: Country, view: View, res: number, sel: boolean) {
+  const { axis, stops } = c.realm.bands!;
+  const pos = (d: number) => (axis === 'lat' ? latY(d) : lonX(d));
+  const [bx0, by0, bx1, by1] = c.bbox;
+  const p0 = axis === 'lat' ? bx0 - 20 : by0 - 20, p1 = axis === 'lat' ? bx1 + 20 : by1 + 20;
+  const dir = Math.sign(pos(stops[stops.length - 1][0]) - pos(stops[0][0])) || 1;
+  const far = dir > 0 ? (axis === 'lat' ? by1 : bx1) + 400 : (axis === 'lat' ? by0 : bx0) - 400;
+  ctx.save();
+  ctx.clip(c.path);
+  ctx.fillStyle = washCol(stops[0][1], 0, sel);
+  ctx.fill(c.path);
+  for (let i = 1; i < stops.length; i++) {
+    if (stops[i][1] === stops[i - 1][1]) continue;
+    const a = pos(stops[i - 1][0]), b = pos(stops[i][0]);
+    const mid = (a + b) / 2, span = Math.abs(b - a);
+    const seed = i * 1.7 + c.iso3.charCodeAt(0);
+    const path = new Path2D();
+    const n = 96;
+    for (let j = 0; j <= n; j++) {
+      const t = p0 + ((p1 - p0) * j) / n;
+      const off = span * 0.22 * (Math.sin(t * 0.045 + seed) + 0.55 * Math.sin(t * 0.11 + seed * 2.3) + 0.3 * Math.sin(t * 0.27 + seed * 0.4));
+      const q = mid + off;
+      if (axis === 'lat') { if (j) path.lineTo(t, q); else path.moveTo(t, q); } else if (j) path.lineTo(q, t); else path.moveTo(q, t);
+    }
+    if (axis === 'lat') { path.lineTo(p1, far); path.lineTo(p0, far); } else { path.lineTo(far, p1); path.lineTo(far, p0); }
+    path.closePath();
+    const sigma = Math.min(28, Math.max(0.6, span * 0.3 * view.k * res));
+    ctx.filter = `blur(${sigma.toFixed(1)}px)`;
+    ctx.fillStyle = washCol(stops[i][1], 0, sel);
+    ctx.fill(path);
+    ctx.filter = 'none';
+  }
+  ctx.restore();
+}
+
+/** 3–5 well-spread interior points of the main polygon, for the selected realm's -hi glows. */
+const glowCache = new Map<string, [number, number][]>();
+const hitCtx = canvas(2, 2).getContext('2d')!;
+function glowPoints(c: Country) {
+  let g = glowCache.get(c.iso3);
+  if (g) return g;
+  const [x0, y0, x1, y1] = c.main;
+  const cand: [number, number][] = [];
+  for (let i = 0; i < 14; i++) for (let j = 0; j < 14; j++) {
+    const x = x0 + ((i + 0.5) / 14) * (x1 - x0), y = y0 + ((j + 0.5) / 14) * (y1 - y0);
+    if (hitCtx.isPointInPath(c.path, x, y)) cand.push([x, y]);
+  }
+  g = [];
+  let last: [number, number] = c.label;
+  while (g.length < 5 && cand.length) {
+    let bi = 0, bd = -1;
+    for (let i = 0; i < cand.length; i++) {
+      const d = Math.min(...[last, ...g].map((p) => Math.hypot(p[0] - cand[i][0], p[1] - cand[i][1])));
+      if (d > bd) { bd = d; bi = i; }
+    }
+    g.push(cand.splice(bi, 1)[0]);
+    last = g[0];
+  }
+  if (!g.length) g.push(c.label);
+  glowCache.set(c.iso3, g);
   return g;
 }
 
@@ -48,15 +105,18 @@ const visible = (c: Country, r: number[]) => !(c.bbox[2] < r[0] || c.bbox[0] > r
 
 function paintLand(
   ctx: CanvasRenderingContext2D, geo: GeoData, list: Country[], view: View, res: number, w: number, h: number,
-  mode: (c: Country) => 'wash' | 'bare', clip: Path2D,
+  mode: (c: Country) => 'wash' | 'bare', clip: Path2D, sel = false,
 ) {
   const k = view.k;
   for (const c of list) {
     const m = mode(c);
-    ctx.fillStyle = m === 'bare' ? C.landBare : washFill(ctx, c);
-    ctx.fill(c.path);
+    if (m === 'wash' && c.realm.bands) paintBands(ctx, c, view, res, sel);
+    else {
+      ctx.fillStyle = m === 'bare' ? C.landBare : washFill(c, false, sel);
+      ctx.fill(c.path);
+    }
     if (m === 'wash' && c.realm.bands?.north) {
-      ctx.fillStyle = WASH[c.realm.bands.north.climate][0];
+      ctx.fillStyle = washCol(c.realm.bands.north.climate, 0, sel);
       ctx.fill(northPath(c, c.realm.bands.north.lat));
     }
   }
@@ -80,8 +140,7 @@ function paintLand(
     const rad = Math.max(2, Math.min(bw, bh) * 0.55);
     const [lx, ly] = c.label;
     const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, rad);
-    const hi = washFill(ctx, c, true);
-    const col = typeof hi === 'string' ? hi : WASH[c.realm.climate][1];
+    const col = c.realm.bands ? WASH[c.realm.climate][1] : washFill(c, true, sel);
     g.addColorStop(0, col);
     g.addColorStop(1, col + '00');
     ctx.save();
@@ -98,6 +157,31 @@ function paintLand(
     ctx.lineWidth = px / k;
     ctx.stroke(geo.coast);
   }
+  if (sel && list.length === 1) {
+    const c = list[0];
+    // selected realm: warm -hi glows at a few interior points…
+    ctx.globalCompositeOperation = 'soft-light';
+    ctx.globalAlpha = 0.45;
+    const bw = c.main[2] - c.main[0], bh = c.main[3] - c.main[1];
+    const rad = Math.max(1.5, Math.min(bw, bh) * 0.38);
+    const cl: Climate = c.realm.bands ? c.realm.bands.stops[Math.floor(c.realm.bands.stops.length / 2)][1] : c.realm.climate;
+    const col = washCol(cl, 1, true);
+    for (const [gx, gy] of glowPoints(c)) {
+      const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, rad);
+      g.addColorStop(0, '#fff6d8');
+      g.addColorStop(0.35, col);
+      g.addColorStop(1, col + '00');
+      ctx.fillStyle = g;
+      ctx.fillRect(gx - rad, gy - rad, rad * 2, rad * 2);
+    }
+    // …and a darker pooled rim just inside the border
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 0.18;
+    ctx.filter = `blur(${(4 * res).toFixed(1)}px)`;
+    ctx.lineWidth = 20 / k;
+    ctx.stroke(c.path);
+    ctx.filter = 'none';
+  }
   if (clip !== geo.land) {
     // single realm: pool paint along its own borders as well
     for (const [px, a] of [[8, 0.05], [4, 0.06]] as const) {
@@ -107,7 +191,6 @@ function paintLand(
     }
   }
   ctx.restore();
-  void res;
 }
 
 export function renderLayers(geo: GeoData, w: number, h: number, res: number, view: View, state: SceneState, fit: number, lodK?: number): Layers {
@@ -141,7 +224,7 @@ export function renderLayers(geo: GeoData, w: number, h: number, res: number, vi
     wash = canvas(w * res, h * res);
     const wc = wash.getContext('2d')!;
     setBase(wc);
-    paintLand(wc, geo, [sc], view, res, w, h, () => 'wash', sc.path);
+    paintLand(wc, geo, [sc], view, res, w, h, () => 'wash', sc.path, true);
     wc.fillStyle = C.lakeFill;
     wc.save(); wc.clip(sc.path); wc.fill(geo.lakes); wc.restore();
   }
@@ -158,7 +241,7 @@ export function renderLayers(geo: GeoData, w: number, h: number, res: number, vi
   o.strokeStyle = C.riverFill;
   for (let rank = 1; rank <= maxRank; rank++) { o.lineWidth = rw(rank) / k; o.stroke(geo.rivers[rank]); }
   o.setTransform(res, 0, 0, res, 0, 0);
-  drawPeaks(o, k, view.x, view.y, lk, w, h, { maxTier: Math.max(0, (lk < 2 ? 0 : lk < 5 ? 1 : 2) - (w < 768 ? 1 : 0)), mutedExcept: state.drained ? sel : undefined });
+  drawPeaks(o, k, view.x, view.y, lk, w, h, { maxTier: Math.max(0, (lk < 2 ? 0 : lk < 5 ? 1 : lk < 9 ? 2 : 3) - (w < 768 ? 1 : 0)), mutedExcept: state.drained ? sel : undefined });
   setBase(o);
   if (lk >= 1.6) {
     o.strokeStyle = C.borderInk;
