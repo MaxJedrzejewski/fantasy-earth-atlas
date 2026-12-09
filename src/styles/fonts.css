@@ -1,0 +1,22 @@
+@import '@fontsource/marcellus-sc/400.css';
+@import '@fontsource/im-fell-english/400.css';
+@import '@fontsource/im-fell-english/400-italic.css';
+
+/* Glyph-only fallback: IM Fell English lacks a handful of characters used in the lore
+   (ā ć ł š ż ș) and one caption (ṉ). EB Garamond (OFL) fills exactly those code points. */
+@font-face {
+  font-family: 'Fell Glyphs';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0101, U+0107, U+0142, U+0161, U+017C, U+0219, U+1E49;
+}
+@font-face {
+  font-family: 'Fell Glyphs';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../node_modules/@fontsource/eb-garamond/files/eb-garamond-latin-ext-400-italic.woff2') format('woff2');
+  unicode-range: U+0101, U+0107, U+0142, U+0161, U+017C, U+0219, U+1E49;
+}

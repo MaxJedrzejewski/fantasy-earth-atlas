@@ -1,0 +1,374 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+  <!-- 2.5px parchment halo under every outline, so the miniature lifts off any wash -->
+  <filter id="lm-halo" x="-20%" y="-20%" width="140%" height="140%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/>
+    <feFlood flood-color="#ecdcae" flood-opacity=".7"/>
+    <feComposite in2="d" operator="in" result="halo"/>
+    <feMerge><feMergeNode in="halo"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <linearGradient id="lm-fall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e4eae2"/><stop offset="1" stop-color="#b9c3bd"/>
+  </linearGradient>
+  <linearGradient id="lm-spray" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#e4eae2"/><stop offset="1" stop-color="#e4eae2" stop-opacity=".75"/>
+  </linearGradient>
+</defs>
+
+<!-- 1 Statue of Liberty: robed figure, raised torch, seven-ray crown, tablet; pedestal half the height -->
+<symbol id="lm-liberty" viewBox="0 0 64 64">
+  <path d="M17 55.5q4-2.6 9-2.2q6-1.4 12-.2q6-.8 10 1.4q-3 2.2-9 2.1q-7 .8-13 .1q-6 .3-9-1.2z" fill="#5d8a35"/>
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M21 55V49.5H43V55Z" fill="#b8955c"/>
+    <path d="M21 49.5h11V55H21z" fill="#e3cc96" stroke="none"/>
+    <path d="M24 49.5L25 38H39L40 49.5Z" fill="#b8955c"/>
+    <path d="M24 49.5L25 38H32V49.5Z" fill="#e3cc96" stroke="none"/>
+    <path d="M23.5 38V35.2H40.5V38Z" fill="#b8955c"/>
+    <path d="M27.5 35.2L28.4 23.8Q29.6 18.5 32 18.2Q35.2 18.4 36 22.5L37.4 35.2Z" fill="#6f9a86"/>
+    <path d="M27.5 35.2L28.4 23.8Q29.6 18.5 32 18.2L31.8 35.2Z" fill="#a9c7b2" stroke="none"/>
+    <path d="M29.4 20.6L26.4 10.6L28.4 10.1L31.2 19.4Z" fill="#a9c7b2"/>
+    <path d="M25.6 10.4L29.2 9.4L28.8 8.1L25.4 9.1Z" fill="#b8955c"/>
+    <path d="M26.2 8.6Q25.2 6.2 27 3.8Q27.4 6.2 28.6 6.6Q29 7.8 28.4 8.4Z" fill="#e8c35a"/>
+    <circle cx="32.2" cy="15.6" r="2.6" fill="#6f9a86"/>
+    <path d="M35.2 21.5L38.6 22.3L38 28.6L34.6 27.8Z" fill="#3f6656"/>
+  </g>
+  <g fill="none" stroke="#3a2812" stroke-width=".9" stroke-linecap="round">
+    <path d="M32.2 12.8V10.6M34.4 13.4L35.8 11.8M35.4 15.4H37.2M30 13.4L28.8 11.9M29 15.4H27.4M33.4 13L34.1 11M31 13L30.3 11"/>
+  </g>
+  <g fill="none" stroke="#4b3519" stroke-width=".9" stroke-linecap="round">
+    <path d="M30.2 35V26M33.6 35L33 25.5M35.8 34.6L35 27" opacity=".7"/>
+    <path d="M28.5 44H35.5M28.7 41.5H35.3"/>
+  </g>
+  <g stroke="#4b3519" stroke-width=".8" opacity=".6"><path d="M37.5 40L38.6 47M39 40L40 47.5M41 51V54"/></g>
+</symbol>
+
+<!-- 2 Chichén Itzá (El Castillo): nine-terrace step pyramid, central stair on the lit face, temple on top -->
+<symbol id="lm-chichen" viewBox="0 0 64 64">
+  <path d="M4 55.4q5-2.4 12-1.8q9-1.4 18-.4q10-1 18 .2q6 .8 8 2q-4 1.8-12 1.6q-10 .7-20 .1q-9 .5-16-.3q-6-.4-8-1.4z" fill="#93ae3f"/>
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M6 54L19 23.5H36L36.5 54Z" fill="#e3cc96"/>
+    <path d="M36 23.5L45 23.5L59 52L36.5 54Z" fill="#7a5a32"/>
+    <path d="M17.5 54L26 23.5H30.5L27.8 54Z" fill="#b8955c"/>
+    <path d="M22.5 23.5V14.5H38V23.5Z" fill="#b8955c"/>
+    <path d="M22.5 23.5V14.5H31V23.5Z" fill="#e3cc96" stroke="none"/>
+    <path d="M21.4 14.6H39.2V12.6H21.4Z" fill="#e3cc96"/>
+    <path d="M28 23.5V18.4H31.8V23.5Z" fill="#3a2812"/>
+  </g>
+  <g fill="none" stroke="#4b3519" stroke-width=".9">
+    <path d="M7.4 50.6H36.4M8.8 47.2H36.3M10.3 43.8H36.3M11.7 40.4H36.2M13.2 37H36.2M14.6 33.6H36.1M16.1 30.2H36.1M17.5 26.8H36"/>
+    <path d="M36.4 50.6L57.3 48.6M36.3 47.2L55.6 45.2M36.3 43.8L54 41.8M36.2 40.4L52.4 38.5M36.2 37L50.7 35.2M36.1 33.6L49.1 31.8M36.1 30.2L47.5 28.4M36 26.8L45.9 25.2" opacity=".75"/>
+    <path d="M19.2 50.6H27.9M20 47.2H28.1M21 43.8H28.4M21.9 40.4H28.7M22.8 37H29M23.8 33.6H29.3M24.7 30.2H29.6M25.6 26.8H30" stroke="#7a5a32" stroke-width=".7"/>
+  </g>
+</symbol>
+
+<!-- 3 Machu Picchu: hooked Huayna Picchu sugarloaf behind, terraces and roofless houses on the saddle -->
+<symbol id="lm-machu" viewBox="0 0 64 64">
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M27 48Q33 40 35.5 26Q36.4 15 39.6 9.6Q42.6 6.6 45.2 8.4Q47.8 11.2 48.4 17Q50 26 54 34Q58.4 42 61 50Z" fill="#3f6a27"/>
+    <path d="M27 48Q33 40 35.5 26Q36.4 15 39.6 9.6Q42.6 6.6 45.2 8.4Q42.6 13 42 22Q41 34 38 48Z" fill="#5d8a35" stroke="none"/>
+    <path d="M3 55Q6 46 14 43Q24 39.5 33 41.5Q44 44 52 48.5Q58 51.5 60 55Z" fill="#5d8a35"/>
+    <path d="M3 55Q6 46 14 43Q24 39.5 33 41.5Q30 48 28 55Z" fill="#93ae3f" stroke="none"/>
+  </g>
+  <g fill="none" stroke="#4b3519" stroke-width=".9" stroke-linecap="round">
+    <path d="M6.5 51Q20 47.5 34 49.5M9.5 47.6Q22 44.2 38 47M13.5 44.6Q24 42 36 44"/>
+    <path d="M41.2 12Q40.2 18 40 24M44 10.5Q45.2 15 46.4 20" opacity=".6"/>
+  </g>
+  <g stroke="#3a2812" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M14 47.4V43.6L16.6 41.4L19.2 43.6V47.4Z" fill="#e3cc96"/>
+    <path d="M19.2 47.4V43.6H23.4V47.4Z" fill="#b8955c"/>
+    <path d="M24.6 46.6V42.4L27 40.4L29.4 42.4V46.6Z" fill="#e3cc96"/>
+    <path d="M29.4 46.6V42.4H33V46.6Z" fill="#7a5a32"/>
+    <path d="M8.6 50.4V47.6L10.8 45.8L13 47.6V50.4Z" fill="#e3cc96"/>
+  </g>
+  <g stroke="#4b3519" stroke-width=".8" opacity=".6"><path d="M49 22L51.4 27M51 28L53.4 33M53.5 35L56 40"/></g>
+</symbol>
+
+<!-- 4 Iguazu Falls: horseshoe of curtain falls, jungle on the rim, spray at the base -->
+<symbol id="lm-iguazu" viewBox="0 0 64 64">
+  <path d="M3 55q6-2.6 14-2q10-1.4 20-.3q12-.6 20 .8q4 .8 5 1.8q-6 2-14 1.6q-10 .6-20 0q-12 .5-19-.5q-5-.5-6-1.4z" fill="#7d8f8c"/>
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M4 20Q6 50 32 51Q58 50 60 20L52 22Q50 42 32 43Q14 42 12 22Z" fill="#4f4538"/>
+    <path d="M4 20Q6 50 32 51L32 43Q14 42 12 22Z" fill="#7d705e" stroke="none"/>
+  </g>
+  <g stroke="#3a2812" stroke-width="1" stroke-linejoin="round" fill="url(#lm-fall)">
+    <path d="M5.6 24L10.6 23.4Q11.4 33 15 39.6L11 42.4Q6.6 35 5.6 24Z"/>
+    <path d="M17 41.6Q20.4 44 24.6 44.8L24 49.6Q18.6 48.6 14.6 45.4Z"/>
+    <path d="M28 45.2H34.4L34.6 51H27.8Z"/>
+    <path d="M38.6 44.8Q43.2 43.8 46.4 41.4L49.4 45Q45.4 48.6 39.6 49.8Z"/>
+    <path d="M48.8 39.6Q52.4 33 53.4 23.4L58.4 24Q57.4 35 53 42.4Z"/>
+  </g>
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M3 22Q2 15.6 7 14Q8.6 10 13.4 11.6Q17 10.6 18.4 14Q19 19.4 13.6 21.6Q9 24.4 3 22Z" fill="#5d8a35"/>
+    <path d="M61 22Q62 15.6 57 14Q55.4 10 50.6 11.6Q47 10.6 45.6 14Q45 19.4 50.4 21.6Q55 24.4 61 22Z" fill="#3f6a27"/>
+    <path d="M18 17Q20 12.4 25 13.6Q28.6 10.6 32.6 12.6Q37 10.4 40.4 13.4Q45 13 46.2 17Q43 20 38 19.4Q32 21 26 19.6Q20 20.4 18 17Z" fill="#5d8a35"/>
+  </g>
+  <path d="M10 22.6Q12 32 22 36Q32 39 42 36Q52 32 54 22.6" fill="none" stroke="#e4eae2" stroke-width="1.2" stroke-dasharray="3 2.4" opacity=".8"/>
+  <g fill="#e4eae2" stroke="#3a2812" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M12 52.4Q10.6 49.4 14.4 48.6Q16.6 46 20.4 47.6Q24.4 45.6 28 47.8Q32 46 35.6 48Q39.6 45.8 43.4 47.8Q47.6 46.4 49.6 49Q53 49.6 51.6 52.4Q44 54 32 53.6Q20 54 12 52.4Z"/>
+  </g>
+</symbol>
+
+<!-- 5 Moai of Ahu Tongariki: three long-headed moai on a platform, middle one taller -->
+<symbol id="lm-moai" viewBox="0 0 64 64">
+  <path d="M4 55.2q6-2.2 14-1.8q10-1.2 20-.2q11-.8 18 .6q4 .7 5 1.6q-6 1.8-14 1.6q-10 .6-20 0q-10 .5-17-.3q-5-.5-6-1.5z" fill="#5d8a35"/>
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M6 54.5V50H58V54.5Z" fill="#7d705e"/>
+    <path d="M6 50H32V54.5H6Z" fill="#a89a83" stroke="none"/>
+    <!-- left -->
+    <path d="M10.4 50L10.8 41Q9.6 38.6 10.2 33L10.6 25.2Q12 23.6 15 23.6Q18 23.6 19 25.4L19.2 33Q20 38.6 18.8 41L19.2 50Z" fill="#7d705e"/>
+    <path d="M10.4 50L10.8 41Q9.6 38.6 10.2 33L10.6 25.2Q12 23.6 15 23.6L14.6 50Z" fill="#a89a83" stroke="none"/>
+    <!-- middle -->
+    <path d="M26.6 50L27 39Q25.6 36.2 26.2 30L26.8 20Q28.4 18 32 18Q35.6 18 37 20.2L37.4 30Q38.2 36.2 36.8 39L37.4 50Z" fill="#7d705e"/>
+    <path d="M26.6 50L27 39Q25.6 36.2 26.2 30L26.8 20Q28.4 18 32 18L31.6 50Z" fill="#a89a83" stroke="none"/>
+    <!-- right -->
+    <path d="M44.6 50L45 41.4Q43.8 39 44.4 33.6L44.8 26Q46.2 24.4 49 24.4Q52 24.4 53 26.2L53.2 33.6Q54 39 52.8 41.4L53.2 50Z" fill="#7d705e"/>
+    <path d="M44.6 50L45 41.4Q43.8 39 44.4 33.6L44.8 26Q46.2 24.4 49 24.4L48.6 50Z" fill="#a89a83" stroke="none"/>
+  </g>
+  <g fill="#4f4538">
+    <path d="M10.6 28.6H19.2V30.4L17.6 31.6H16.2L15 30.6L13.8 31.6H12.2L10.6 30.4Z"/>
+    <path d="M26.6 23.6H37.2V25.6L35.4 27H33.6L32 25.8L30.4 27H28.6L26.6 25.6Z"/>
+    <path d="M44.6 29.4H53.2V31.2L51.6 32.4H50.2L49 31.4L47.8 32.4H46.2L44.6 31.2Z"/>
+  </g>
+  <g fill="none" stroke="#3a2812" stroke-width=".9" stroke-linecap="round">
+    <path d="M15 30.6V36.4L13.6 37.2M15 36.4L16.4 37.2M13.4 39.4H16.8"/>
+    <path d="M32 25.8V33L30.4 34M32 33L33.6 34M30.2 36.4H34"/>
+    <path d="M49 31.4V37.2L47.6 38M49 37.2L50.4 38M47.4 40.2H50.8"/>
+  </g>
+  <g stroke="#4b3519" stroke-width=".8" opacity=".6"><path d="M18.4 43V48M35.8 42V48M52.4 43V48"/></g>
+</symbol>
+
+<!-- 6 Stonehenge: three trilithons in a shallow arc and one fallen stone on a green mound -->
+<symbol id="lm-stonehenge" viewBox="0 0 64 64">
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M3 55Q8 46.5 20 45Q32 43.6 44 45Q56 46.6 61 55Z" fill="#5d8a35"/>
+    <path d="M3 55Q8 46.5 20 45Q32 43.6 38 44.4Q30 49 28 55Z" fill="#93ae3f" stroke="none"/>
+    <!-- back trilithon (centre, taller) -->
+    <path d="M24.6 46V27.6H29V46Z" fill="#d6d0bd"/>
+    <path d="M35 46V27.6H39.4V46Z" fill="#a59c86"/>
+    <path d="M23.4 27.8V24.2H40.6V27.8Z" fill="#a59c86"/>
+    <path d="M23.4 27.8V24.2H32V27.8Z" fill="#d6d0bd" stroke="none"/>
+    <!-- left trilithon -->
+    <path d="M6.6 50V33.4H10.8V50Z" fill="#d6d0bd"/>
+    <path d="M15.6 49V32.8H19.6V49Z" fill="#a59c86"/>
+    <path d="M5.6 33.6L5.8 30.2L20.6 29.4L20.6 32.8Z" fill="#d6d0bd"/>
+    <!-- right trilithon -->
+    <path d="M44.4 49V32.8H48.4V49Z" fill="#d6d0bd"/>
+    <path d="M53.2 50V33.4H57.4V50Z" fill="#6c6452"/>
+    <path d="M43.4 32.8L43.4 29.4L58.2 30.2L58.4 33.6Z" fill="#a59c86"/>
+    <!-- fallen stone -->
+    <path d="M27 52.6L28 49.2L40.4 50L39.8 53.4Z" fill="#a59c86"/>
+  </g>
+  <g fill="none" stroke="#4b3519" stroke-width=".9" stroke-linecap="round" opacity=".75">
+    <path d="M27 31V43M37 31.4V44M8.6 37V47M17.6 36V46M46.4 36V46M55.2 37V47"/>
+  </g>
+  <g stroke="#4b3519" stroke-width=".8" opacity=".6"><path d="M38 30L39 35M56 37L56.8 42M18.8 35L19.4 40"/></g>
+</symbol>
+
+<!-- 7 Matterhorn: single steep horn, peak hooked to the left, snow on the lit face -->
+<symbol id="lm-matterhorn" viewBox="0 0 64 64">
+  <path d="M7 55.4q5-2.4 12-2q8-1.4 16-.4q9-.6 15 .8q5 .8 6 1.8q-5 1.8-12 1.6q-9 .6-17 0q-8 .4-14-.4q-5-.5-6-1.4z" fill="#7d705e"/>
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M9 54L16.6 38.4L20.6 27.6L22.8 16.6L22.4 8.6L25.8 5.4L28.6 8.8L31.8 15.6L37.6 26L45.4 38.6L55 54Z" fill="#4f4538"/>
+    <path d="M9 54L16.6 38.4L20.6 27.6L22.8 16.6L22.4 8.6L25.8 5.4L28.6 8.8L27.6 18L29.8 30L31.4 42L32 54Z" fill="#a89a83" stroke="none"/>
+  </g>
+  <g fill="#f1ecdc">
+    <path d="M22.6 9.2L25.8 5.8L28.4 9L27.4 14.6L25.6 13L24.2 17.4L22.8 15.4Z"/>
+    <path d="M20.8 27.2L22.6 20L24.6 24L26.4 21.6L27.8 27.4L26 26.4L24.2 31L22.6 28.4Z"/>
+    <path d="M17 38L18.6 33.4L20.6 35.6L23.2 32L25 36.4L27.6 34L29.6 39.4L27 38.4L24.4 42.4L22 39.6L19.6 41.8Z"/>
+    <path d="M12.6 48.4L14.6 44.8L16.6 46.4L19 43.4L21.2 47.2L18.4 46.8L16 50Z" opacity=".9"/>
+    <path d="M30.4 16L32.6 18.6L34.6 22.4L32.4 21.6L31 24.4Z" opacity=".5"/>
+  </g>
+  <g fill="none" stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M9 54L16.6 38.4L20.6 27.6L22.8 16.6L22.4 8.6L25.8 5.4L28.6 8.8L31.8 15.6L37.6 26L45.4 38.6L55 54Z"/>
+  </g>
+  <g fill="none" stroke="#4b3519" stroke-width=".9" stroke-linecap="round"><path d="M28.6 9L27.6 18L29.8 30L31.4 42L32 54" opacity=".8"/></g>
+  <g stroke="#a89a83" stroke-width=".8" opacity=".6"><path d="M36 30L38.6 36M40 37L43 43M44 44L47 50"/></g>
+</symbol>
+
+<!-- 8 Pyramids of Giza: three staggered pyramids, largest back-left, lit faces on the left -->
+<symbol id="lm-giza" viewBox="0 0 64 64">
+  <path d="M2 55.4q6-2.4 14-2q10-1.4 20-.4q12-.6 20 .8q4 .7 6 1.8q-6 1.8-14 1.6q-10 .6-20 0q-12 .4-19-.4q-6-.5-7-1.4z" fill="#e3cc96"/>
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M3 48.6L21.6 14.8L41.4 48.6Z" fill="#7a5a32"/>
+    <path d="M3 48.6L21.6 14.8L25.4 48.6Z" fill="#e3cc96"/>
+    <path d="M21.6 51.8L37 24.6L53.4 51.8Z" fill="#7a5a32"/>
+    <path d="M21.6 51.8L37 24.6L40.2 51.8Z" fill="#e3cc96"/>
+    <path d="M40.4 55L50.4 37.6L61.2 55Z" fill="#7a5a32"/>
+    <path d="M40.4 55L50.4 37.6L52.6 55Z" fill="#e3cc96"/>
+  </g>
+  <g fill="none" stroke="#b8955c" stroke-width=".9" opacity=".9"><path d="M9 42H24.4M14.2 33H23.4M18 25H22.6M26.6 46H39.4M31.2 38H38.5M44 49H51.9"/></g>
+  <g stroke="#4b3519" stroke-width=".8" opacity=".6"><path d="M28 30L31.4 36M31 37L34.4 43M41 31L43.6 36M44 40L47 45M53.4 43L55.6 47"/></g>
+</symbol>
+
+<!-- 9 Petra (Al-Khazneh): two-storey facade carved into a rose cliff; tholos between broken pediments -->
+<symbol id="lm-petra" viewBox="0 0 64 64">
+  <path d="M5 55.4q6-2.4 14-2q9-1.4 18-.4q11-.6 18 .8q3 .7 4 1.6q-5 1.8-13 1.6q-9 .6-18 0q-10 .4-17-.4q-5-.5-6-1.2z" fill="#c08261"/>
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M5 55L6.4 36L5.4 22L8 12L12.6 6.4L20 5L44 5L51.6 6.6L56 12.4L58.8 22.6L57.6 36L59 55Z" fill="#85503a"/>
+    <path d="M5 55L6.4 36L5.4 22L8 12L12.6 6.4L20 5L32 5L32 55Z" fill="#c08261" stroke="none"/>
+    <path d="M14 54V35.4H50V54Z" fill="#c08261"/>
+    <path d="M14 54V35.4H32V54Z" fill="#e2b48c" stroke="none"/>
+    <path d="M12.4 35.6L32 29L51.6 35.6Z" fill="#e2b48c"/>
+    <path d="M12.8 27.6V24H22.6V27.6ZM41.4 27.6V24H51.2V27.6Z" fill="#c08261"/>
+    <path d="M12.6 24L17.6 20.4V24ZM51.4 24L46.4 20.4V24Z" fill="#e2b48c"/>
+    <path d="M27 27.6V17.6H37V27.6Z" fill="#c08261"/>
+    <path d="M27 27.6V17.6H32V27.6Z" fill="#e2b48c" stroke="none"/>
+    <path d="M26.2 17.8L32 11.6L37.8 17.8Z" fill="#e2b48c"/>
+    <path d="M29.4 54V45.6Q32 43.4 34.6 45.6V54Z" fill="#3a2812"/>
+  </g>
+  <g fill="none" stroke="#4b3519" stroke-width=".9">
+    <path d="M17 36.6V53.4M20.6 36.6V53.4M24.2 36.6V53.4M39.8 36.6V53.4M43.4 36.6V53.4M47 36.6V53.4"/>
+    <path d="M14.4 27.6V34.4M21.6 27.6V34.4M42.4 27.6V34.4M49.6 27.6V34.4M29 18.4V27M32 18.4V27M35 18.4V27"/>
+    <path d="M13 34.6H51M32 11.6V9.2" stroke-linecap="round"/>
+  </g>
+  <g stroke="#3a2812" stroke-width=".8" opacity=".5"><path d="M53 40L54.4 47M53.6 25L55 31M9.4 40L8.8 46"/></g>
+</symbol>
+
+<!-- 10 Kilimanjaro: broad flat-topped volcano with a ragged snow cap; acacia in front -->
+<symbol id="lm-kilimanjaro" viewBox="0 0 64 64">
+  <path d="M2 55.2q6-2.4 15-2q10-1.4 20-.4q12-.6 20 .8q4 .7 5 1.6q-6 1.8-14 1.6q-10 .6-20 0q-12 .4-19-.4q-6-.5-7-1.2z" fill="#cdbb55"/>
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M2 52Q10 47 15 42Q20 36.4 24 32.4Q27 30.6 32 30.4Q38 30.4 41.6 32.4Q46 36 51 41.4Q56 46.4 62 51.4Z" fill="#7d705e"/>
+    <path d="M2 52Q10 47 15 42Q20 36.4 24 32.4Q27 30.6 32 30.4Q31 40 33 52Z" fill="#a89a83" stroke="none"/>
+  </g>
+  <path d="M22.4 34Q25.6 31 32 30.6Q38.4 30.6 43.2 34L41.6 36.6L39.4 34.6L37.6 37.6L35.4 35L33.4 38L31.4 35.2L29 37.8L27.4 35.2L25.4 37.2L24 35.4Z" fill="#f1ecdc" stroke="#3a2812" stroke-width=".9" stroke-linejoin="round"/>
+  <g fill="none" stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round"><path d="M2 52Q10 47 15 42Q20 36.4 24 32.4Q27 30.6 32 30.4Q38 30.4 41.6 32.4Q46 36 51 41.4Q56 46.4 62 51.4"/></g>
+  <g stroke="#4b3519" stroke-width=".8" opacity=".6"><path d="M42 38L44.6 43M46.6 41.6L49 46M51.6 45.4L54 49.4"/></g>
+  <!-- acacia -->
+  <g stroke="#3a2812" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M12.6 54.6L13 47.6L10 44.6M13 47.6L16 44.4" fill="none" stroke-width="1.4"/>
+    <path d="M4.4 44.2Q5 41.4 9.4 41Q12.6 39.6 16.6 40.6Q21 40.8 21.6 43.4Q20 45.2 13.4 45Q6.6 45.6 4.4 44.2Z" fill="#3f6a27"/>
+    <path d="M6.6 42.4Q10 40.8 13.6 41.2" fill="none" stroke="#93ae3f" stroke-width="1"/>
+  </g>
+</symbol>
+
+<!-- 11 Victoria Falls: long straight cliff lip, wide falling sheet, tall spray plume ("the smoke") -->
+<symbol id="lm-victoria" viewBox="0 0 64 64">
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M34 34Q30 30 32.4 26Q30 21 34.4 18Q34 12.4 39.6 11.6Q42 6.4 47.4 8.6Q52.6 8.4 52.4 14Q56.6 17 54 21.4Q56.4 26 52 29Q52 33.4 47 34Z" fill="url(#lm-spray)"/>
+    <path d="M47.4 8.6Q52.6 8.4 52.4 14Q56.6 17 54 21.4Q56.4 26 52 29Q52 33.4 47 34L44 34Q48 28 46.4 20Q48 13 47.4 8.6Z" fill="#b9c3bd" stroke="none"/>
+    <path d="M3 37.6L61 34.6L61 40.6L3 43.6Z" fill="#5d8a35"/>
+    <path d="M3 43.6L61 40.6L61 54.6L3 55Z" fill="#7d705e"/>
+    <path d="M3 43.6L61 40.6L61 44.4L3 47.6Z" fill="url(#lm-fall)"/>
+  </g>
+  <g fill="none" stroke="#7d8f8c" stroke-width="1.1" stroke-linecap="round">
+    <path d="M7 44V54M12.4 43.6V53.6M17.8 43.4V54M23.2 43V53.6M28.6 42.8V54M34 42.4V53.6M39.4 42.2V54M44.8 41.8V53.6M50.2 41.6V54M55.6 41.2V53.6"/>
+  </g>
+  <path d="M3 52Q12 49.6 22 51Q32 49 42 50.6Q52 48.8 61 50.6V55H3Z" fill="#e4eae2" stroke="#3a2812" stroke-width="1.2" stroke-linejoin="round"/>
+  <g fill="none" stroke="#4b3519" stroke-width=".9" opacity=".7"><path d="M36.6 23.4Q38.6 21.4 41 22.6M38 15.6Q40.4 14 42.6 15.6M41 28.6Q43.6 27 46 28.4"/></g>
+</symbol>
+
+<!-- 12 Taj Mahal: onion dome on a drum, two chhatris, pointed iwan, four thin minarets -->
+<symbol id="lm-taj" viewBox="0 0 64 64">
+  <path d="M4 55.6q6-2 14-1.6q10-1.2 20-.4q12-.4 18 .8q3 .6 4 1.4q-6 1.6-14 1.4q-10 .4-20 0q-12 .3-18-.4q-4-.5-4-1.2z" fill="#93ae3f"/>
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M5 55V50.4H59V55Z" fill="#dccfab"/>
+    <path d="M18 50.4V31H46V50.4Z" fill="#dccfab"/>
+    <path d="M18 50.4V31H32V50.4Z" fill="#f4ecd6" stroke="none"/>
+    <path d="M27.4 31V27.6H36.6V31Z" fill="#dccfab"/>
+    <path d="M27.4 27.8Q22.4 23.8 25.4 18.6Q28.2 15 31.4 12.8Q32 11.2 32.6 12.8Q35.8 15 38.6 18.6Q41.6 23.8 36.6 27.8Z" fill="#dccfab"/>
+    <path d="M27.4 27.8Q22.4 23.8 25.4 18.6Q28.2 15 31.4 12.8Q32 11.2 32.6 12.8Q31 19 32 27.8Z" fill="#f4ecd6" stroke="none"/>
+    <path d="M18.6 31V28.4Q18.6 25.4 21 24.4Q23.4 25.4 23.4 28.4V31ZM40.6 31V28.4Q40.6 25.4 43 24.4Q45.4 25.4 45.4 28.4V31Z" fill="#f4ecd6"/>
+    <path d="M27.6 50.4V40Q27.6 36.4 32 34Q36.4 36.4 36.4 40V50.4Z" fill="#a8966c"/>
+    <path d="M7.4 50.4V24.8H10V50.4ZM54 50.4V24.8H56.6V50.4Z" fill="#f4ecd6"/>
+    <path d="M13.2 50.4V30H15.4V50.4ZM48.6 50.4V30H50.8V50.4Z" fill="#dccfab"/>
+    <path d="M7 25Q7 22 8.7 21.2Q10.4 22 10.4 25ZM53.6 25Q53.6 22 55.3 21.2Q57 22 57 25ZM12.9 30.2Q12.9 27.6 14.3 27Q15.7 27.6 15.7 30.2ZM48.3 30.2Q48.3 27.6 49.7 27Q51.1 27.6 51.1 30.2Z" fill="#f4ecd6"/>
+  </g>
+  <g fill="none" stroke="#4b3519" stroke-width=".9" stroke-linecap="round">
+    <path d="M32 12.4V8.4M8.7 21.2V19.4M55.3 21.2V19.4M21 24.4V23M43 24.4V23"/>
+    <path d="M20.6 36H24.6M20.6 43H24.6M39.4 36H43.4M39.4 43H43.4M7.4 32H10M7.4 41H10M54 32H56.6M54 41H56.6" opacity=".7"/>
+  </g>
+  <g stroke="#a8966c" stroke-width=".8" opacity=".7"><path d="M40 33L41.4 38M42.6 44L44 48.6M36 18L37.4 23"/></g>
+</symbol>
+
+<!-- 13 Great Wall (Jinshanling): wall snaking over two ridges, two square watchtowers on the crests -->
+<symbol id="lm-greatwall" viewBox="0 0 64 64">
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M2 55Q8 44 16 40Q22 37 27 41Q32 45 35 39Q40 29 48 25Q55 22 62 30V55Z" fill="#5d8a35"/>
+    <path d="M2 55Q8 44 16 40Q22 37 27 41Q32 45 35 39Q40 29 48 25Q44 36 40 44Q34 52 28 55Z" fill="#93ae3f" stroke="none"/>
+  </g>
+  <g stroke="#3a2812" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M3 52.6Q9 44.4 15 40.6Q21 38.4 26 41.8Q31 45 34.6 40Q40 30.6 47 27.4Q53 25.4 61 30.6L61 34Q53 29 47.4 31Q41 34 36.6 42.6Q32 49.4 26 45.4Q21 42 15.6 44Q10 47 5.4 55Z" fill="#b8955c"/>
+    <path d="M3 52.6Q9 44.4 15 40.6Q21 38.4 26 41.8Q31 45 34.6 40Q40 30.6 47 27.4Q53 25.4 61 30.6L61 31.6Q53 26.8 47.2 28.8Q40.6 32 35.4 41.2Q31.4 46.8 26 43Q21 39.8 15.4 41.8Q9.8 45 4 53.6Z" fill="#e3cc96" stroke="none"/>
+    <path d="M11 44.6V37.6H19V42.6Z" fill="#b8955c"/>
+    <path d="M11 44.6V37.6H15V43.6Z" fill="#e3cc96" stroke="none"/>
+    <path d="M42.6 32V22.6H51.6V29.4Z" fill="#b8955c"/>
+    <path d="M42.6 32V22.6H47V30.8Z" fill="#e3cc96" stroke="none"/>
+  </g>
+  <g fill="#3a2812">
+    <path d="M10.6 37.8V36.2H12.2V37.8ZM13.8 37.8V36.2H15.4V37.8ZM17 37.8V36.2H18.6V37.8Z"/>
+    <path d="M42.2 22.8V21H44V22.8ZM45.6 22.8V21H47.4V22.8ZM49.2 22.8V21H51V22.8Z"/>
+    <path d="M14.6 41.4H16.2V43.4H14.6ZM46 26.4H47.6V29.4H46Z"/>
+    <path d="M5 51.6l1.4-1.6 .8 1-1.4 1.6zM7.6 48.6l1.4-1.4 .8 1-1.4 1.4zM22.4 40.2l1.6-.4.4 1.2-1.6.4zM27.4 42.8l1.4 .6-.4 1.2-1.4-.6zM31.6 43.6l1.2-1 .8 1-1.2 1zM36.4 35.4l1.2-1.6 1 .8-1.2 1.6zM39 31.6l1.4-1.2 .8 1-1.4 1.2zM54 26.4l1.6.2-.2 1.2-1.6-.2zM57.6 27.6l1.6 .6-.4 1.2-1.6-.6z"/>
+  </g>
+</symbol>
+
+<!-- 14 Angkor Wat: five lotus-bud towers in a quincunx over a long gallery, faint moat reflection -->
+<symbol id="lm-angkor" viewBox="0 0 64 64">
+  <path d="M3 50.4H61V56H3Z" fill="#b9c3bd"/>
+  <g opacity=".35" fill="#6c6452"><path d="M8 50.6H56L54 53H10Z"/><path d="M29.4 50.6L32 56L34.6 50.6Z"/></g>
+  <path d="M3 50.4H61" stroke="#3a2812" stroke-width="1.6"/>
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M9.8 38Q9.4 32 11.2 28.6Q12 25 12.6 22.4Q13.2 25 14 28.6Q15.8 32 15.4 38Z" fill="#a59c86"/>
+    <path d="M48.6 38Q48.2 32 50 28.6Q50.8 25 51.4 22.4Q52 25 52.8 28.6Q54.6 32 54.2 38Z" fill="#6c6452"/>
+    <path d="M18.6 36Q18 28 20.6 23.4Q21.6 19 22.4 15.8Q23.2 19 24.2 23.4Q26.8 28 26.2 36Z" fill="#a59c86"/>
+    <path d="M37.8 36Q37.2 28 39.8 23.4Q40.8 19 41.6 15.8Q42.4 19 43.4 23.4Q46 28 45.4 36Z" fill="#6c6452"/>
+    <path d="M27.2 36Q26.4 26 29.6 19.6Q31 14 32 8.8Q33 14 34.4 19.6Q37.6 26 36.8 36Z" fill="#a59c86"/>
+    <path d="M27.2 36Q26.4 26 29.6 19.6Q31 14 32 8.8Q31.4 22 32 36Z" fill="#d6d0bd" stroke="none"/>
+    <path d="M18.6 36Q18 28 20.6 23.4Q21.6 19 22.4 15.8Q22 26 22.4 36Z" fill="#d6d0bd" stroke="none"/>
+    <path d="M9.8 38Q9.4 32 11.2 28.6Q12 25 12.6 22.4Q12.4 30 12.6 38Z" fill="#d6d0bd" stroke="none"/>
+    <path d="M5 50.4V40H59V50.4Z" fill="#a59c86"/>
+    <path d="M5 50.4V40H32V50.4Z" fill="#d6d0bd" stroke="none"/>
+    <path d="M4 40.4L7 36.6H57L60 40.4Z" fill="#6c6452"/>
+  </g>
+  <g fill="none" stroke="#4b3519" stroke-width=".9">
+    <path d="M28 28H36M28.6 23H35.4M30.2 18.6H33.8M19.4 29H25.4M20.6 24.2H24.2M38.6 29H44.6M39.8 24.2H43.4M10.4 33H14.8M49.2 33H53.6"/>
+    <path d="M9 42.6V48.4M13 42.6V48.4M17 42.6V48.4M21 42.6V48.4M25 42.6V48.4M29.4 42.6V48.4M34.6 42.6V48.4M39 42.6V48.4M43 42.6V48.4M47 42.6V48.4M51 42.6V48.4M55 42.6V48.4" opacity=".65"/>
+  </g>
+</symbol>
+
+<!-- 15 Mount Fuji: symmetrical concave cone, flat crater top, jagged snow cap, a cloud bank on the slope -->
+<symbol id="lm-fuji" viewBox="0 0 64 64">
+  <path d="M3 55.4q6-2.2 14-1.8q10-1.4 20-.4q12-.6 19 .8q4 .7 5 1.6q-6 1.6-14 1.6q-10 .6-20 0q-12 .4-18-.4q-5-.5-6-1.4z" fill="#5d8a35"/>
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M3 54Q17 48 23 36Q26.4 27.6 27.6 22H36.4Q37.6 27.6 41 36Q47 48 61 54Z" fill="#4f4538"/>
+    <path d="M3 54Q17 48 23 36Q26.4 27.6 27.6 22H32V54Z" fill="#7d705e" stroke="none"/>
+  </g>
+  <path d="M27.6 22H36.4Q37.2 26 38.4 29.4L37 32.4L35.6 29.4L34.4 33.8L32.8 30L31.4 34.4L30 30.2L28.6 33.2L27.4 30.4L25.6 32.6Q27 27 27.6 22Z" fill="#f1ecdc" stroke="#3a2812" stroke-width=".9" stroke-linejoin="round"/>
+  <g fill="none" stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round"><path d="M3 54Q17 48 23 36Q26.4 27.6 27.6 22H36.4Q37.6 27.6 41 36Q47 48 61 54"/></g>
+  <g fill="#f1ecdc" stroke="#3a2812" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M8 46.6Q8.4 43.6 12.4 43.8Q13.6 41 17.6 42Q20 40.4 23 42.2Q26.6 42 26.4 44.6Q25.4 46.8 21 46.6Q14 47.4 8 46.6Z"/>
+  </g>
+  <g stroke="#a89a83" stroke-width=".8" opacity=".6"><path d="M38.6 36L41 41M42 43L45 47.4M46.6 47L50 50.6"/></g>
+</symbol>
+
+<!-- 16 Uluru: long loaf-shaped monolith with flat top, rounded ends, erosion grooves; sand and spinifex -->
+<symbol id="lm-uluru" viewBox="0 0 64 64">
+  <path d="M2 55.4q6-2.6 15-2.2q10-1.4 20-.4q12-.6 20 .8q4 .8 5 1.6q-6 1.8-14 1.6q-10 .6-20 0q-12 .4-19-.4q-6-.5-7-1z" fill="#e6d29e"/>
+  <g stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M4 52Q4 44 8.4 39.4Q12 35.6 20 34.8Q32 33.6 44 34.4Q52 35 56 39Q60 44 60 52Z" fill="#b0643a"/>
+    <path d="M4 52Q4 44 8.4 39.4Q12 35.6 20 34.8Q32 33.6 44 34.4Q34 36.6 28 40Q22 44 22 52Z" fill="#d98e55" stroke="none"/>
+  </g>
+  <g fill="none" stroke="#7a3f22" stroke-width=".9" stroke-linecap="round">
+    <path d="M10 40.6Q9.6 46 10.6 51M15 37.4Q14 44 15.4 51M21 36.2Q20 44 21.4 51.4M27.6 35.8Q26.8 43 28 51.4M34 35.4Q33 43 34.4 51.4M40 35.6Q39.4 43 40.6 51.4M46 36.2Q45.6 43 46.6 51.4M51.4 37.6Q51.4 44 52.2 51.2M55.6 40.4Q56 45 56.6 50.6"/>
+  </g>
+  <path d="M4 52Q4 44 8.4 39.4Q12 35.6 20 34.8Q32 33.6 44 34.4Q52 35 56 39Q60 44 60 52" fill="none" stroke="#3a2812" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M3 52H61" stroke="#3a2812" stroke-width="1.2"/>
+  <g fill="none" stroke="#5d8a35" stroke-width="1.1" stroke-linecap="round">
+    <path d="M11 55.4L9 52.6M11 55.4L11.2 52M11 55.4L13.4 52.8M12 55.4L15 53.6"/>
+    <path d="M49 55.6L47 53M49 55.6L49.4 52.4M49 55.6L51.4 53.2M48 55.6L45.6 54"/>
+  </g>
+</symbol>
+
+<!-- Header icon fallback: the capital castle in ink only -->
+<symbol id="castle-ink" viewBox="0 0 64 64">
+  <g stroke="#4b3519" stroke-width="2" stroke-linejoin="round" fill="#ecdcae">
+    <path d="M10 54V30H12.6V27H15.4V30H18V27H20.8V30H23.4V54Z"/>
+    <path d="M40.6 54V30H43.2V27H46V30H48.6V27H51.4V30H54V54Z"/>
+    <path d="M22.4 54V20H25.4V16.6H28.6V20H31.4V16.6H34.6V20H37.4V16.6H40.6V20H41.6V54Z"/>
+    <path d="M28.4 54V45Q32 41.4 35.6 45V54Z" fill="#4b3519"/>
+    <path d="M30.6 30.6H33.4V35.4H30.6ZM15.4 37H18V41H15.4ZM46 37H48.6V41H46Z" fill="#4b3519"/>
+    <path d="M6 54.6H58"/>
+  </g>
+</symbol>
+</svg>

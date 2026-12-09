@@ -1,0 +1,3972 @@
+{
+ "ZWE": {
+  "name": "Zimbabwe",
+  "title": "Zimbabwe",
+  "continent": "Africa",
+  "label": [
+   29.925444,
+   -18.91164
+  ],
+  "pop": 14645468,
+  "capital": "Harare",
+  "climate": "steppe",
+  "neighbours": [
+   "BWA",
+   "ZMB"
+  ]
+ },
+ "ZMB": {
+  "name": "Zambia",
+  "title": "Zambia",
+  "continent": "Africa",
+  "label": [
+   26.395298,
+   -14.660804
+  ],
+  "pop": 17861030,
+  "capital": "Lusaka",
+  "climate": "steppe",
+  "neighbours": [
+   "ZWE",
+   "MWI"
+  ],
+  "landmark": "victoria"
+ },
+ "YEM": {
+  "name": "Yemen",
+  "title": "Yemen",
+  "continent": "Asia",
+  "label": [
+   45.874383,
+   15.328226
+  ],
+  "pop": 29161922,
+  "capital": "Sanaa",
+  "climate": "arid",
+  "neighbours": [
+   "ERI",
+   "DJI"
+  ]
+ },
+ "VNM": {
+  "name": "Vietnam",
+  "title": "Vietnam",
+  "continent": "Asia",
+  "label": [
+   105.387292,
+   21.715416
+  ],
+  "pop": 96462106,
+  "capital": "Hanoi",
+  "climate": "tropical",
+  "neighbours": [
+   "THA",
+   "LAO"
+  ]
+ },
+ "VEN": {
+  "name": "Venezuela",
+  "title": "Venezuela",
+  "continent": "South America",
+  "label": [
+   -64.599381,
+   7.182476
+  ],
+  "pop": 28515829,
+  "capital": "Caracas",
+  "climate": "tropical",
+  "neighbours": [
+   "GRD",
+   "TTO"
+  ]
+ },
+ "VAT": {
+  "name": "Vatican",
+  "title": "Vatican City",
+  "continent": "Europe",
+  "label": [
+   12.453418,
+   41.903323
+  ],
+  "pop": 825,
+  "capital": "Vatican City",
+  "climate": "mediterranean",
+  "neighbours": [
+   "ITA",
+   "SMR"
+  ]
+ },
+ "VUT": {
+  "name": "Vanuatu",
+  "title": "Vanuatu",
+  "continent": "Oceania",
+  "label": [
+   166.908762,
+   -15.37153
+  ],
+  "pop": 299882,
+  "capital": "Port Vila",
+  "climate": "tropical",
+  "neighbours": [
+   "SLB",
+   "FJI"
+  ]
+ },
+ "UZB": {
+  "name": "Uzbekistan",
+  "title": "Uzbekistan",
+  "continent": "Asia",
+  "label": [
+   64.005429,
+   41.693603
+  ],
+  "pop": 33580650,
+  "capital": "Tashkent",
+  "climate": "arid",
+  "neighbours": [
+   "TKM",
+   "TJK"
+  ]
+ },
+ "URY": {
+  "name": "Uruguay",
+  "title": "Uruguay",
+  "continent": "South America",
+  "label": [
+   -55.966942,
+   -32.961127
+  ],
+  "pop": 3461734,
+  "capital": "Montevideo",
+  "climate": "temperate",
+  "neighbours": [
+   "ARG",
+   "PRY"
+  ]
+ },
+ "FSM": {
+  "name": "Micronesia",
+  "title": "Micronesia",
+  "continent": "Oceania",
+  "label": [
+   158.234019,
+   6.887553
+  ],
+  "pop": 113815,
+  "capital": "Palikir",
+  "climate": "tropical",
+  "neighbours": [
+   "NRU",
+   "MHL"
+  ]
+ },
+ "MHL": {
+  "name": "Marshall Is.",
+  "title": "Marshall Islands",
+  "continent": "Oceania",
+  "label": [
+   171.193609,
+   7.082568
+  ],
+  "pop": 58791,
+  "capital": "Majuro",
+  "climate": "tropical",
+  "neighbours": [
+   "FSM",
+   "NRU"
+  ]
+ },
+ "MNP": {
+  "name": "N. Mariana Is.",
+  "title": "Northern Mariana Islands",
+  "continent": "Oceania",
+  "label": [
+   145.734397,
+   15.188188
+  ],
+  "pop": 57216,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "PLW",
+   "FSM"
+  ]
+ },
+ "VIR": {
+  "name": "U.S. Virgin Is.",
+  "title": "United States Virgin Islands",
+  "continent": "North America",
+  "label": [
+   -64.779172,
+   17.746706
+  ],
+  "pop": 106631,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "KNA",
+   "ATG"
+  ]
+ },
+ "GUM": {
+  "name": "Guam",
+  "title": "Guam",
+  "continent": "Oceania",
+  "label": [
+   144.703614,
+   13.354173
+  ],
+  "pop": 167294,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "PLW",
+   "FSM"
+  ]
+ },
+ "ASM": {
+  "name": "American Samoa",
+  "title": "American Samoa",
+  "continent": "Oceania",
+  "label": [
+   -170.747153,
+   -14.32671
+  ],
+  "pop": 55312,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "TON",
+   "WSM"
+  ]
+ },
+ "PRI": {
+  "name": "Puerto Rico",
+  "title": "Puerto Rico",
+  "continent": "North America",
+  "label": [
+   -66.481065,
+   18.234668
+  ],
+  "pop": 3193694,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "DOM",
+   "KNA"
+  ]
+ },
+ "USA": {
+  "name": "United States of America",
+  "title": "United States",
+  "continent": "North America",
+  "label": [
+   -97.482602,
+   39.538479
+  ],
+  "pop": 328239523,
+  "capital": "Washington,  D.C.",
+  "climate": "temperate",
+  "bands": {
+   "axis": "lon",
+   "stops": [
+    [
+     -118,
+     "arid"
+    ],
+    [
+     -108,
+     "steppe"
+    ],
+    [
+     -98,
+     "steppe"
+    ],
+    [
+     -90,
+     "temperate"
+    ]
+   ],
+   "north": {
+    "lat": 50,
+    "climate": "boreal"
+   }
+  },
+  "neighbours": [
+   "MEX",
+   "CAN"
+  ],
+  "landmark": "liberty"
+ },
+ "SGS": {
+  "name": "S. Geo. and the Is.",
+  "title": "South Georgia and the Islands",
+  "continent": "Seven seas (open ocean)",
+  "label": [
+   -31.063179,
+   -55.683402
+  ],
+  "pop": 30,
+  "capital": null,
+  "climate": "polar",
+  "neighbours": [
+   "ARG",
+   "URY"
+  ]
+ },
+ "IOT": {
+  "name": "Br. Indian Ocean Ter.",
+  "title": "British Indian Ocean Territory",
+  "continent": "Seven seas (open ocean)",
+  "label": [
+   71.348349,
+   -6.190826
+  ],
+  "pop": 3000,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "SYC",
+   "MDV"
+  ]
+ },
+ "SHN": {
+  "name": "Saint Helena",
+  "title": "Saint Helena",
+  "continent": "Seven seas (open ocean)",
+  "label": [
+   -5.71262,
+   -15.950487
+  ],
+  "pop": 4534,
+  "capital": null,
+  "climate": "temperate",
+  "neighbours": [
+   "STP",
+   "NAM"
+  ]
+ },
+ "PCN": {
+  "name": "Pitcairn Is.",
+  "title": "Pitcairn Islands",
+  "continent": "Oceania",
+  "label": [
+   -128.317536,
+   -24.364576
+  ],
+  "pop": 54,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "WSM",
+   "KIR"
+  ]
+ },
+ "AIA": {
+  "name": "Anguilla",
+  "title": "Anguilla",
+  "continent": "North America",
+  "label": [
+   -63.026361,
+   18.242979
+  ],
+  "pop": 14731,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "KNA",
+   "ATG"
+  ]
+ },
+ "FLK": {
+  "name": "Falkland Is.",
+  "title": "Falkland Islands",
+  "continent": "South America",
+  "label": [
+   -58.738602,
+   -51.608913
+  ],
+  "pop": 3398,
+  "capital": null,
+  "climate": "temperate",
+  "neighbours": [
+   "CHL",
+   "ARG"
+  ]
+ },
+ "CYM": {
+  "name": "Cayman Is.",
+  "title": "Cayman Islands",
+  "continent": "North America",
+  "label": [
+   -81.24055,
+   19.319862
+  ],
+  "pop": 64948,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "CUB",
+   "JAM"
+  ]
+ },
+ "BMU": {
+  "name": "Bermuda",
+  "title": "Bermuda",
+  "continent": "North America",
+  "label": [
+   -64.763573,
+   32.296592
+  ],
+  "pop": 63918,
+  "capital": "Hamilton",
+  "climate": "tropical",
+  "neighbours": [
+   "BHS",
+   "DOM"
+  ]
+ },
+ "VGB": {
+  "name": "British Virgin Is.",
+  "title": "British Virgin Islands",
+  "continent": "North America",
+  "label": [
+   -64.63661,
+   18.426606
+  ],
+  "pop": 30030,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "KNA",
+   "ATG"
+  ]
+ },
+ "TCA": {
+  "name": "Turks and Caicos Is.",
+  "title": "Turks and Caicos Islands",
+  "continent": "North America",
+  "label": [
+   -71.752704,
+   21.81663
+  ],
+  "pop": 38191,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "HTI",
+   "DOM"
+  ]
+ },
+ "MSR": {
+  "name": "Montserrat",
+  "title": "Montserrat",
+  "continent": "North America",
+  "label": [
+   -62.188252,
+   16.73717
+  ],
+  "pop": 4649,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "KNA",
+   "ATG"
+  ]
+ },
+ "JEY": {
+  "name": "Jersey",
+  "title": "Jersey",
+  "continent": "Europe",
+  "label": [
+   -2.090146,
+   49.220808
+  ],
+  "pop": 107800,
+  "capital": null,
+  "climate": "temperate",
+  "neighbours": [
+   "FRA",
+   "BEL"
+  ]
+ },
+ "GGY": {
+  "name": "Guernsey",
+  "title": "Guernsey",
+  "continent": "Europe",
+  "label": [
+   -2.561736,
+   49.463533
+  ],
+  "pop": 62792,
+  "capital": null,
+  "climate": "temperate",
+  "neighbours": [
+   "IRL",
+   "FRA"
+  ]
+ },
+ "IMN": {
+  "name": "Isle of Man",
+  "title": "Isle of Man",
+  "continent": "Europe",
+  "label": [
+   -4.530069,
+   54.220833
+  ],
+  "pop": 84584,
+  "capital": null,
+  "climate": "temperate",
+  "neighbours": [
+   "IRL",
+   "GBR"
+  ]
+ },
+ "GBR": {
+  "name": "United Kingdom",
+  "title": "United Kingdom",
+  "continent": "Europe",
+  "label": [
+   -2.116346,
+   54.402739
+  ],
+  "pop": 66834405,
+  "capital": "London",
+  "climate": "temperate",
+  "neighbours": [
+   "IRL",
+   "NLD"
+  ],
+  "landmark": "stonehenge"
+ },
+ "ARE": {
+  "name": "United Arab Emirates",
+  "title": "United Arab Emirates",
+  "continent": "Asia",
+  "label": [
+   54.547256,
+   23.466285
+  ],
+  "pop": 9770529,
+  "capital": "Abu Dhabi",
+  "climate": "arid",
+  "neighbours": [
+   "QAT",
+   "OMN"
+  ]
+ },
+ "UKR": {
+  "name": "Ukraine",
+  "title": "Ukraine",
+  "continent": "Europe",
+  "label": [
+   32.140865,
+   49.724739
+  ],
+  "pop": 44385155,
+  "capital": "Kyiv",
+  "climate": "temperate",
+  "neighbours": [
+   "BLR",
+   "MDA"
+  ]
+ },
+ "UGA": {
+  "name": "Uganda",
+  "title": "Uganda",
+  "continent": "Africa",
+  "label": [
+   32.948555,
+   1.972589
+  ],
+  "pop": 44269594,
+  "capital": "Kampala",
+  "climate": "tropical",
+  "neighbours": [
+   "RWA",
+   "KEN"
+  ]
+ },
+ "TKM": {
+  "name": "Turkmenistan",
+  "title": "Turkmenistan",
+  "continent": "Asia",
+  "label": [
+   58.676647,
+   39.855246
+  ],
+  "pop": 5942089,
+  "capital": "Ashgabat",
+  "climate": "arid",
+  "neighbours": [
+   "IRN",
+   "UZB"
+  ]
+ },
+ "TUR": {
+  "name": "Turkey",
+  "title": "Turkey",
+  "continent": "Asia",
+  "label": [
+   34.508268,
+   39.345388
+  ],
+  "pop": 83429615,
+  "capital": "Ankara",
+  "climate": "mediterranean",
+  "neighbours": [
+   "CYP",
+   "SYR"
+  ]
+ },
+ "TUN": {
+  "name": "Tunisia",
+  "title": "Tunisia",
+  "continent": "Africa",
+  "label": [
+   9.007881,
+   33.687263
+  ],
+  "pop": 11694719,
+  "capital": "Tunis",
+  "climate": "mediterranean",
+  "neighbours": [
+   "DZA",
+   "MLT"
+  ]
+ },
+ "TTO": {
+  "name": "Trinidad and Tobago",
+  "title": "Trinidad and Tobago",
+  "continent": "North America",
+  "label": [
+   -60.9184,
+   10.9989
+  ],
+  "pop": 1394973,
+  "capital": "Port-of-Spain",
+  "climate": "tropical",
+  "neighbours": [
+   "GRD",
+   "VCT"
+  ]
+ },
+ "TON": {
+  "name": "Tonga",
+  "title": "Tonga",
+  "continent": "Oceania",
+  "label": [
+   -175.163014,
+   -21.210026
+  ],
+  "pop": 104494,
+  "capital": "Nuku'alofa",
+  "climate": "tropical",
+  "neighbours": [
+   "WSM",
+   "FJI"
+  ]
+ },
+ "TGO": {
+  "name": "Togo",
+  "title": "Togo",
+  "continent": "Africa",
+  "label": [
+   1.058113,
+   8.80722
+  ],
+  "pop": 8082366,
+  "capital": "Lomé",
+  "climate": "tropical",
+  "neighbours": [
+   "GHA",
+   "BEN"
+  ]
+ },
+ "TLS": {
+  "name": "Timor-Leste",
+  "title": "Timor-Leste",
+  "continent": "Asia",
+  "label": [
+   125.854679,
+   -8.803705
+  ],
+  "pop": 1293119,
+  "capital": "Dili",
+  "climate": "tropical",
+  "neighbours": [
+   "MYS",
+   "AUS"
+  ]
+ },
+ "THA": {
+  "name": "Thailand",
+  "title": "Thailand",
+  "continent": "Asia",
+  "label": [
+   101.073198,
+   15.45974
+  ],
+  "pop": 69625582,
+  "capital": "Bangkok",
+  "climate": "tropical",
+  "neighbours": [
+   "LAO",
+   "KHM"
+  ]
+ },
+ "TZA": {
+  "name": "Tanzania",
+  "title": "Tanzania",
+  "continent": "Africa",
+  "label": [
+   34.959183,
+   -6.051866
+  ],
+  "pop": 58005463,
+  "capital": "Dar es Salaam",
+  "climate": "steppe",
+  "neighbours": [
+   "BDI",
+   "RWA"
+  ],
+  "landmark": "kilimanjaro"
+ },
+ "TJK": {
+  "name": "Tajikistan",
+  "title": "Tajikistan",
+  "continent": "Asia",
+  "label": [
+   72.587276,
+   38.199835
+  ],
+  "pop": 9321018,
+  "capital": "Dushanbe",
+  "climate": "highland",
+  "neighbours": [
+   "AFG",
+   "KGZ"
+  ]
+ },
+ "TWN": {
+  "name": "Taiwan",
+  "title": "Taiwan",
+  "continent": "Asia",
+  "label": [
+   120.868204,
+   23.652408
+  ],
+  "pop": 23568378,
+  "capital": "Taipei",
+  "climate": "temperate",
+  "neighbours": [
+   "PHL",
+   "KOR"
+  ]
+ },
+ "SYR": {
+  "name": "Syria",
+  "title": "Syria",
+  "continent": "Asia",
+  "label": [
+   38.277783,
+   35.006636
+  ],
+  "pop": 17070135,
+  "capital": "Damascus",
+  "climate": "steppe",
+  "neighbours": [
+   "PSE",
+   "LBN"
+  ]
+ },
+ "CHE": {
+  "name": "Switzerland",
+  "title": "Switzerland",
+  "continent": "Europe",
+  "label": [
+   7.463965,
+   46.719114
+  ],
+  "pop": 8574832,
+  "capital": "Bern",
+  "climate": "temperate",
+  "neighbours": [
+   "MCO",
+   "LIE"
+  ],
+  "landmark": "matterhorn"
+ },
+ "SWE": {
+  "name": "Sweden",
+  "title": "Sweden",
+  "continent": "Europe",
+  "label": [
+   19.01705,
+   65.85918
+  ],
+  "pop": 10285453,
+  "capital": "Stockholm",
+  "climate": "boreal",
+  "neighbours": [
+   "NOR",
+   "FIN"
+  ]
+ },
+ "SWZ": {
+  "name": "eSwatini",
+  "title": "Eswatini",
+  "continent": "Africa",
+  "label": [
+   31.467264,
+   -26.533676
+  ],
+  "pop": 1148130,
+  "capital": "Mbabane",
+  "climate": "temperate",
+  "neighbours": [
+   "ZAF",
+   "LSO"
+  ]
+ },
+ "SUR": {
+  "name": "Suriname",
+  "title": "Suriname",
+  "continent": "South America",
+  "label": [
+   -55.91094,
+   4.143987
+  ],
+  "pop": 581363,
+  "capital": "Paramaribo",
+  "climate": "tropical",
+  "neighbours": [
+   "TTO",
+   "GUY"
+  ]
+ },
+ "SSD": {
+  "name": "S. Sudan",
+  "title": "South Sudan",
+  "continent": "Africa",
+  "label": [
+   30.390151,
+   7.230477
+  ],
+  "pop": 11062113,
+  "capital": "Juba",
+  "climate": "steppe",
+  "neighbours": [
+   "UGA",
+   "ETH"
+  ]
+ },
+ "SDN": {
+  "name": "Sudan",
+  "title": "Sudan",
+  "continent": "Africa",
+  "label": [
+   29.260657,
+   16.330746
+  ],
+  "pop": 42813238,
+  "capital": "Khartoum",
+  "climate": "arid",
+  "neighbours": [
+   "SSD",
+   "ERI"
+  ]
+ },
+ "LKA": {
+  "name": "Sri Lanka",
+  "title": "Sri Lanka",
+  "continent": "Asia",
+  "label": [
+   80.704823,
+   7.581097
+  ],
+  "pop": 21803000,
+  "capital": "Colombo",
+  "climate": "tropical",
+  "neighbours": [
+   "MDV",
+   "IND"
+  ]
+ },
+ "ESP": {
+  "name": "Spain",
+  "title": "Spain",
+  "continent": "Europe",
+  "label": [
+   -3.464718,
+   40.090953
+  ],
+  "pop": 47076781,
+  "capital": "Madrid",
+  "climate": "mediterranean",
+  "neighbours": [
+   "PRT",
+   "AND"
+  ]
+ },
+ "KOR": {
+  "name": "South Korea",
+  "title": "South Korea",
+  "continent": "Asia",
+  "label": [
+   128.129504,
+   36.384924
+  ],
+  "pop": 51709098,
+  "capital": "Seoul",
+  "climate": "temperate",
+  "neighbours": [
+   "PRK",
+   "JPN"
+  ]
+ },
+ "ZAF": {
+  "name": "South Africa",
+  "title": "South Africa",
+  "continent": "Africa",
+  "label": [
+   23.665734,
+   -29.708776
+  ],
+  "pop": 58558270,
+  "capital": "Pretoria",
+  "climate": "steppe",
+  "neighbours": [
+   "LSO",
+   "SWZ"
+  ]
+ },
+ "SOM": {
+  "name": "Somalia",
+  "title": "Somalia",
+  "continent": "Africa",
+  "label": [
+   45.19238,
+   3.568925
+  ],
+  "pop": 10192317.3,
+  "capital": "Mogadishu",
+  "climate": "arid",
+  "neighbours": [
+   "KEN",
+   "ETH"
+  ]
+ },
+ "SLB": {
+  "name": "Solomon Is.",
+  "title": "Solomon Islands",
+  "continent": "Oceania",
+  "label": [
+   159.170468,
+   -8.029548
+  ],
+  "pop": 669823,
+  "capital": "Honiara",
+  "climate": "tropical",
+  "neighbours": [
+   "VUT",
+   "NRU"
+  ]
+ },
+ "SVK": {
+  "name": "Slovakia",
+  "title": "Slovakia",
+  "continent": "Europe",
+  "label": [
+   19.049868,
+   48.734044
+  ],
+  "pop": 5454073,
+  "capital": "Bratislava",
+  "climate": "temperate",
+  "neighbours": [
+   "CZE",
+   "HUN"
+  ]
+ },
+ "SVN": {
+  "name": "Slovenia",
+  "title": "Slovenia",
+  "continent": "Europe",
+  "label": [
+   14.915312,
+   46.06076
+  ],
+  "pop": 2087946,
+  "capital": "Ljubljana",
+  "climate": "temperate",
+  "neighbours": [
+   "AUT",
+   "HRV"
+  ]
+ },
+ "SGP": {
+  "name": "Singapore",
+  "title": "Singapore",
+  "continent": "Asia",
+  "label": [
+   103.816925,
+   1.366587
+  ],
+  "pop": 5703569,
+  "capital": "Singapore",
+  "climate": "tropical",
+  "neighbours": [
+   "IDN",
+   "MYS"
+  ]
+ },
+ "SLE": {
+  "name": "Sierra Leone",
+  "title": "Sierra Leone",
+  "continent": "Africa",
+  "label": [
+   -11.763677,
+   8.617449
+  ],
+  "pop": 7813215,
+  "capital": "Freetown",
+  "climate": "tropical",
+  "neighbours": [
+   "GIN",
+   "LBR"
+  ]
+ },
+ "SYC": {
+  "name": "Seychelles",
+  "title": "Seychelles",
+  "continent": "Seven seas (open ocean)",
+  "label": [
+   55.480175,
+   -4.676659
+  ],
+  "pop": 97625,
+  "capital": "Victoria",
+  "climate": "tropical",
+  "neighbours": [
+   "COM",
+   "SOM"
+  ]
+ },
+ "SRB": {
+  "name": "Serbia",
+  "title": "Serbia",
+  "continent": "Europe",
+  "label": [
+   20.787989,
+   44.189919
+  ],
+  "pop": 6944975,
+  "capital": "Belgrade",
+  "climate": "temperate",
+  "neighbours": [
+   "BIH",
+   "MNE"
+  ]
+ },
+ "SEN": {
+  "name": "Senegal",
+  "title": "Senegal",
+  "continent": "Africa",
+  "label": [
+   -14.778586,
+   15.138125
+  ],
+  "pop": 16296364,
+  "capital": "Dakar",
+  "climate": "steppe",
+  "neighbours": [
+   "GMB",
+   "GNB"
+  ]
+ },
+ "SAU": {
+  "name": "Saudi Arabia",
+  "title": "Saudi Arabia",
+  "continent": "Asia",
+  "label": [
+   44.6996,
+   23.806908
+  ],
+  "pop": 34268528,
+  "capital": "Riyadh",
+  "climate": "arid",
+  "neighbours": [
+   "BHR",
+   "QAT"
+  ]
+ },
+ "STP": {
+  "name": "São Tomé and Principe",
+  "title": "São Tomé and Príncipe",
+  "continent": "Africa",
+  "label": [
+   7.021,
+   0.9709
+  ],
+  "pop": 215056,
+  "capital": "São Tomé",
+  "climate": "tropical",
+  "neighbours": [
+   "GNQ",
+   "GAB"
+  ]
+ },
+ "SMR": {
+  "name": "San Marino",
+  "title": "San Marino",
+  "continent": "Europe",
+  "label": [
+   12.441206,
+   43.933916
+  ],
+  "pop": 33860,
+  "capital": "San Marino",
+  "climate": "mediterranean",
+  "neighbours": [
+   "ITA",
+   "VAT"
+  ]
+ },
+ "WSM": {
+  "name": "Samoa",
+  "title": "Samoa",
+  "continent": "Oceania",
+  "label": [
+   -172.438241,
+   -13.639139
+  ],
+  "pop": 197097,
+  "capital": "Apia",
+  "climate": "tropical",
+  "neighbours": [
+   "TON",
+   "TUV"
+  ]
+ },
+ "VCT": {
+  "name": "St. Vin. and Gren.",
+  "title": "Saint Vincent and the Grenadines",
+  "continent": "North America",
+  "label": [
+   -61.3359,
+   13.0879
+  ],
+  "pop": 110589,
+  "capital": "Kingstown",
+  "climate": "tropical",
+  "neighbours": [
+   "GRD",
+   "LCA"
+  ]
+ },
+ "LCA": {
+  "name": "Saint Lucia",
+  "title": "Saint Lucia",
+  "continent": "North America",
+  "label": [
+   -60.980094,
+   13.892371
+  ],
+  "pop": 182790,
+  "capital": "Castries",
+  "climate": "tropical",
+  "neighbours": [
+   "VCT",
+   "BRB"
+  ]
+ },
+ "KNA": {
+  "name": "St. Kitts and Nevis",
+  "title": "Saint Kitts and Nevis",
+  "continent": "North America",
+  "label": [
+   -62.757975,
+   17.336558
+  ],
+  "pop": 52834,
+  "capital": "Basseterre",
+  "climate": "tropical",
+  "neighbours": [
+   "ATG",
+   "DMA"
+  ]
+ },
+ "RWA": {
+  "name": "Rwanda",
+  "title": "Rwanda",
+  "continent": "Africa",
+  "label": [
+   30.103894,
+   -1.897196
+  ],
+  "pop": 12626950,
+  "capital": "Kigali",
+  "climate": "highland",
+  "neighbours": [
+   "BDI",
+   "UGA"
+  ]
+ },
+ "RUS": {
+  "name": "Russia",
+  "title": "Russia",
+  "continent": "Europe",
+  "label": [
+   44.686469,
+   58.249357
+  ],
+  "pop": 144373535,
+  "capital": "Moscow",
+  "climate": "boreal",
+  "bands": {
+   "axis": "lat",
+   "stops": [
+    [
+     50,
+     "steppe"
+    ],
+    [
+     57,
+     "boreal"
+    ],
+    [
+     66,
+     "boreal"
+    ],
+    [
+     72,
+     "polar"
+    ]
+   ]
+  },
+  "neighbours": [
+   "EST",
+   "FIN"
+  ]
+ },
+ "ROU": {
+  "name": "Romania",
+  "title": "Romania",
+  "continent": "Europe",
+  "label": [
+   24.972624,
+   45.733237
+  ],
+  "pop": 19356544,
+  "capital": "Bucharest",
+  "climate": "temperate",
+  "neighbours": [
+   "BGR",
+   "MDA"
+  ]
+ },
+ "QAT": {
+  "name": "Qatar",
+  "title": "Qatar",
+  "continent": "Asia",
+  "label": [
+   51.143509,
+   25.237383
+  ],
+  "pop": 2832067,
+  "capital": "Doha",
+  "climate": "arid",
+  "neighbours": [
+   "BHR",
+   "ARE"
+  ]
+ },
+ "PRT": {
+  "name": "Portugal",
+  "title": "Portugal",
+  "continent": "Europe",
+  "label": [
+   -8.271754,
+   39.606675
+  ],
+  "pop": 10269417,
+  "capital": "Lisbon",
+  "climate": "mediterranean",
+  "neighbours": [
+   "ESP",
+   "AND"
+  ]
+ },
+ "POL": {
+  "name": "Poland",
+  "title": "Poland",
+  "continent": "Europe",
+  "label": [
+   19.490468,
+   51.990316
+  ],
+  "pop": 37970874,
+  "capital": "Warsaw",
+  "climate": "temperate",
+  "neighbours": [
+   "CZE",
+   "SVK"
+  ]
+ },
+ "PHL": {
+  "name": "Philippines",
+  "title": "Philippines",
+  "continent": "Asia",
+  "label": [
+   122.465,
+   11.198
+  ],
+  "pop": 108116615,
+  "capital": "Manila",
+  "climate": "tropical",
+  "neighbours": [
+   "MYS",
+   "BRN"
+  ]
+ },
+ "PER": {
+  "name": "Peru",
+  "title": "Peru",
+  "continent": "South America",
+  "label": [
+   -72.90016,
+   -12.976679
+  ],
+  "pop": 32510453,
+  "capital": "Lima",
+  "climate": "tropical",
+  "neighbours": [
+   "ECU",
+   "BOL"
+  ],
+  "landmark": "machu"
+ },
+ "PRY": {
+  "name": "Paraguay",
+  "title": "Paraguay",
+  "continent": "South America",
+  "label": [
+   -60.146394,
+   -21.674509
+  ],
+  "pop": 7044636,
+  "capital": "Asunción",
+  "climate": "tropical",
+  "neighbours": [
+   "BOL",
+   "URY"
+  ]
+ },
+ "PNG": {
+  "name": "Papua New Guinea",
+  "title": "Papua New Guinea",
+  "continent": "Oceania",
+  "label": [
+   143.910216,
+   -5.695285
+  ],
+  "pop": 8776109,
+  "capital": "Port Moresby",
+  "climate": "tropical",
+  "neighbours": [
+   "PLW",
+   "SLB"
+  ]
+ },
+ "PAN": {
+  "name": "Panama",
+  "title": "Panama",
+  "continent": "North America",
+  "label": [
+   -80.352106,
+   8.72198
+  ],
+  "pop": 4246439,
+  "capital": "Panama City",
+  "climate": "tropical",
+  "neighbours": [
+   "NIC",
+   "CRI"
+  ]
+ },
+ "PLW": {
+  "name": "Palau",
+  "title": "Palau",
+  "continent": "Oceania",
+  "label": [
+   134.580157,
+   7.518252
+  ],
+  "pop": 18008,
+  "capital": "Melekeok",
+  "climate": "tropical",
+  "neighbours": [
+   "PHL",
+   "PNG"
+  ]
+ },
+ "PAK": {
+  "name": "Pakistan",
+  "title": "Pakistan",
+  "continent": "Asia",
+  "label": [
+   68.545632,
+   29.328389
+  ],
+  "pop": 216565318,
+  "capital": "Islamabad",
+  "climate": "arid",
+  "neighbours": [
+   "AFG",
+   "TJK"
+  ]
+ },
+ "OMN": {
+  "name": "Oman",
+  "title": "Oman",
+  "continent": "Asia",
+  "label": [
+   57.336553,
+   22.120427
+  ],
+  "pop": 4974986,
+  "capital": "Muscat",
+  "climate": "arid",
+  "neighbours": [
+   "QAT",
+   "ARE"
+  ]
+ },
+ "NOR": {
+  "name": "Norway",
+  "title": "Norway",
+  "continent": "Europe",
+  "label": [
+   9.679975,
+   61.357092
+  ],
+  "pop": 5347896,
+  "capital": "Oslo",
+  "climate": "boreal",
+  "neighbours": [
+   "DNK",
+   "SWE"
+  ]
+ },
+ "PRK": {
+  "name": "North Korea",
+  "title": "North Korea",
+  "continent": "Asia",
+  "label": [
+   126.444516,
+   39.885252
+  ],
+  "pop": 25666161,
+  "capital": "Pyongyang",
+  "climate": "temperate",
+  "neighbours": [
+   "KOR",
+   "JPN"
+  ]
+ },
+ "NGA": {
+  "name": "Nigeria",
+  "title": "Nigeria",
+  "continent": "Africa",
+  "label": [
+   7.50322,
+   9.439799
+  ],
+  "pop": 200963599,
+  "capital": "Abuja",
+  "climate": "tropical",
+  "neighbours": [
+   "TGO",
+   "BEN"
+  ]
+ },
+ "NER": {
+  "name": "Niger",
+  "title": "Niger",
+  "continent": "Africa",
+  "label": [
+   9.504356,
+   17.446195
+  ],
+  "pop": 23310715,
+  "capital": "Niamey",
+  "climate": "arid",
+  "neighbours": [
+   "NGA",
+   "TCD"
+  ]
+ },
+ "NIC": {
+  "name": "Nicaragua",
+  "title": "Nicaragua",
+  "continent": "North America",
+  "label": [
+   -85.069347,
+   12.670697
+  ],
+  "pop": 6545502,
+  "capital": "Managua",
+  "climate": "tropical",
+  "neighbours": [
+   "HND",
+   "CRI"
+  ]
+ },
+ "NZL": {
+  "name": "New Zealand",
+  "title": "New Zealand",
+  "continent": "Oceania",
+  "label": [
+   172.787,
+   -39.759
+  ],
+  "pop": 4917000,
+  "capital": "Wellington",
+  "climate": "temperate",
+  "neighbours": [
+   "TON",
+   "FJI"
+  ]
+ },
+ "NIU": {
+  "name": "Niue",
+  "title": "Niue",
+  "continent": "Oceania",
+  "label": [
+   -169.862565,
+   -19.045956
+  ],
+  "pop": 1620,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "TON",
+   "WSM"
+  ]
+ },
+ "COK": {
+  "name": "Cook Is.",
+  "title": "Cook Islands",
+  "continent": "Oceania",
+  "label": [
+   -159.785675,
+   -21.215993
+  ],
+  "pop": 17459,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "TON",
+   "WSM"
+  ]
+ },
+ "NLD": {
+  "name": "Netherlands",
+  "title": "Netherlands",
+  "continent": "Europe",
+  "label": [
+   5.61144,
+   52.422211
+  ],
+  "pop": 17332850,
+  "capital": "Amsterdam",
+  "climate": "temperate",
+  "neighbours": [
+   "BEL",
+   "LUX"
+  ]
+ },
+ "ABW": {
+  "name": "Aruba",
+  "title": "Aruba",
+  "continent": "North America",
+  "label": [
+   -69.972795,
+   12.5174
+  ],
+  "pop": 106314,
+  "capital": null,
+  "climate": "arid",
+  "neighbours": [
+   "HTI",
+   "DOM"
+  ]
+ },
+ "CUW": {
+  "name": "Curaçao",
+  "title": "Curaçao",
+  "continent": "North America",
+  "label": [
+   -68.920578,
+   12.145039
+  ],
+  "pop": 157538,
+  "capital": null,
+  "climate": "arid",
+  "neighbours": [
+   "VEN",
+   "GRD"
+  ]
+ },
+ "NPL": {
+  "name": "Nepal",
+  "title": "Nepal",
+  "continent": "Asia",
+  "label": [
+   83.639914,
+   28.297925
+  ],
+  "pop": 28608710,
+  "capital": "Kathmandu",
+  "climate": "highland",
+  "neighbours": [
+   "BGD",
+   "BTN"
+  ]
+ },
+ "NRU": {
+  "name": "Nauru",
+  "title": "Nauru",
+  "continent": "Oceania",
+  "label": [
+   166.932644,
+   -0.520261
+  ],
+  "pop": 12581,
+  "capital": "Yaren",
+  "climate": "tropical",
+  "neighbours": [
+   "SLB",
+   "MHL"
+  ]
+ },
+ "NAM": {
+  "name": "Namibia",
+  "title": "Namibia",
+  "continent": "Africa",
+  "label": [
+   17.108166,
+   -20.575298
+  ],
+  "pop": 2494530,
+  "capital": "Windhoek",
+  "climate": "arid",
+  "neighbours": [
+   "AGO",
+   "BWA"
+  ]
+ },
+ "MOZ": {
+  "name": "Mozambique",
+  "title": "Mozambique",
+  "continent": "Africa",
+  "label": [
+   37.83789,
+   -13.94323
+  ],
+  "pop": 30366036,
+  "capital": "Maputo",
+  "climate": "tropical",
+  "neighbours": [
+   "MWI",
+   "COM"
+  ]
+ },
+ "MAR": {
+  "name": "Morocco",
+  "title": "Morocco",
+  "continent": "Africa",
+  "label": [
+   -7.187296,
+   31.650723
+  ],
+  "pop": 36471769,
+  "capital": "Rabat",
+  "climate": "mediterranean",
+  "neighbours": [
+   "PRT",
+   "ESP"
+  ]
+ },
+ "SAH": {
+  "name": "W. Sahara",
+  "title": "Western Sahara",
+  "continent": "Africa",
+  "label": [
+   -12.630304,
+   23.967592
+  ],
+  "pop": 603253,
+  "capital": null,
+  "climate": "arid",
+  "neighbours": [
+   "SEN",
+   "MRT"
+  ]
+ },
+ "MNE": {
+  "name": "Montenegro",
+  "title": "Montenegro",
+  "continent": "Europe",
+  "label": [
+   19.143727,
+   42.803101
+  ],
+  "pop": 622137,
+  "capital": "Podgorica",
+  "climate": "mediterranean",
+  "neighbours": [
+   "BIH",
+   "SRB"
+  ]
+ },
+ "MNG": {
+  "name": "Mongolia",
+  "title": "Mongolia",
+  "continent": "Asia",
+  "label": [
+   104.150405,
+   45.997488
+  ],
+  "pop": 3225167,
+  "capital": "Ulaanbaatar",
+  "climate": "steppe",
+  "neighbours": [
+   "CHN",
+   "PRK"
+  ]
+ },
+ "MDA": {
+  "name": "Moldova",
+  "title": "Moldova",
+  "continent": "Europe",
+  "label": [
+   28.487904,
+   47.434999
+  ],
+  "pop": 2657637,
+  "capital": "Chișinău",
+  "climate": "temperate",
+  "neighbours": [
+   "ROU",
+   "UKR"
+  ]
+ },
+ "MCO": {
+  "name": "Monaco",
+  "title": "Monaco",
+  "continent": "Europe",
+  "label": [
+   7.398291,
+   43.739652
+  ],
+  "pop": 38964,
+  "capital": "Monaco",
+  "climate": "mediterranean",
+  "neighbours": [
+   "CHE",
+   "ITA"
+  ]
+ },
+ "MEX": {
+  "name": "Mexico",
+  "title": "Mexico",
+  "continent": "North America",
+  "label": [
+   -102.289448,
+   23.919988
+  ],
+  "pop": 127575529,
+  "capital": "Mexico City",
+  "climate": "steppe",
+  "neighbours": [
+   "GTM",
+   "BLZ"
+  ],
+  "landmark": "chichen"
+ },
+ "MUS": {
+  "name": "Mauritius",
+  "title": "Mauritius",
+  "continent": "Seven seas (open ocean)",
+  "label": [
+   57.565848,
+   -20.299506
+  ],
+  "pop": 1265711,
+  "capital": "Port Louis",
+  "climate": "tropical",
+  "neighbours": [
+   "MDG",
+   "SYC"
+  ]
+ },
+ "MRT": {
+  "name": "Mauritania",
+  "title": "Mauritania",
+  "continent": "Africa",
+  "label": [
+   -9.740299,
+   19.587062
+  ],
+  "pop": 4525696,
+  "capital": "Nouakchott",
+  "climate": "arid",
+  "neighbours": [
+   "SEN",
+   "MLI"
+  ]
+ },
+ "MLT": {
+  "name": "Malta",
+  "title": "Malta",
+  "continent": "Europe",
+  "label": [
+   14.433005,
+   35.892886
+  ],
+  "pop": 502653,
+  "capital": "Valletta",
+  "climate": "mediterranean",
+  "neighbours": [
+   "TUN",
+   "VAT"
+  ]
+ },
+ "MLI": {
+  "name": "Mali",
+  "title": "Mali",
+  "continent": "Africa",
+  "label": [
+   -2.038455,
+   18.692713
+  ],
+  "pop": 19658031,
+  "capital": "Bamako",
+  "climate": "arid",
+  "neighbours": [
+   "MRT",
+   "BFA"
+  ]
+ },
+ "MDV": {
+  "name": "Maldives",
+  "title": "Maldives",
+  "continent": "Seven seas (open ocean)",
+  "label": [
+   73.507554,
+   4.174441
+  ],
+  "pop": 530953,
+  "capital": "Malé",
+  "climate": "tropical",
+  "neighbours": [
+   "IND",
+   "LKA"
+  ]
+ },
+ "MYS": {
+  "name": "Malaysia",
+  "title": "Malaysia",
+  "continent": "Asia",
+  "label": [
+   113.83708,
+   2.528667
+  ],
+  "pop": 31949777,
+  "capital": "Kuala Lumpur",
+  "climate": "tropical",
+  "neighbours": [
+   "SGP",
+   "BRN"
+  ]
+ },
+ "MWI": {
+  "name": "Malawi",
+  "title": "Malawi",
+  "continent": "Africa",
+  "label": [
+   33.608082,
+   -13.386737
+  ],
+  "pop": 18628747,
+  "capital": "Lilongwe",
+  "climate": "steppe",
+  "neighbours": [
+   "ZWE",
+   "MOZ"
+  ]
+ },
+ "MDG": {
+  "name": "Madagascar",
+  "title": "Madagascar",
+  "continent": "Africa",
+  "label": [
+   46.704241,
+   -18.628288
+  ],
+  "pop": 26969307,
+  "capital": "Antananarivo",
+  "climate": "tropical",
+  "neighbours": [
+   "MOZ",
+   "COM"
+  ]
+ },
+ "MKD": {
+  "name": "North Macedonia",
+  "title": "North Macedonia",
+  "continent": "Europe",
+  "label": [
+   21.555839,
+   41.558223
+  ],
+  "pop": 2083459,
+  "capital": "Skopje",
+  "climate": "temperate",
+  "neighbours": [
+   "ALB",
+   "GRC"
+  ]
+ },
+ "LUX": {
+  "name": "Luxembourg",
+  "title": "Luxembourg",
+  "continent": "Europe",
+  "label": [
+   6.07762,
+   49.733732
+  ],
+  "pop": 619896,
+  "capital": "Luxembourg",
+  "climate": "temperate",
+  "neighbours": [
+   "BEL",
+   "DEU"
+  ]
+ },
+ "LTU": {
+  "name": "Lithuania",
+  "title": "Lithuania",
+  "continent": "Europe",
+  "label": [
+   24.089932,
+   55.103703
+  ],
+  "pop": 2786844,
+  "capital": "Vilnius",
+  "climate": "temperate",
+  "neighbours": [
+   "LVA",
+   "BLR"
+  ]
+ },
+ "LIE": {
+  "name": "Liechtenstein",
+  "title": "Liechtenstein",
+  "continent": "Europe",
+  "label": [
+   9.559439,
+   47.111405
+  ],
+  "pop": 38019,
+  "capital": "Vaduz",
+  "climate": "temperate",
+  "neighbours": [
+   "CHE",
+   "ITA"
+  ]
+ },
+ "LBY": {
+  "name": "Libya",
+  "title": "Libya",
+  "continent": "Africa",
+  "label": [
+   18.011015,
+   26.638944
+  ],
+  "pop": 6777452,
+  "capital": "Tripoli",
+  "climate": "arid",
+  "neighbours": [
+   "MLT",
+   "EGY"
+  ]
+ },
+ "LBR": {
+  "name": "Liberia",
+  "title": "Liberia",
+  "continent": "Africa",
+  "label": [
+   -9.460379,
+   6.447177
+  ],
+  "pop": 4937374,
+  "capital": "Monrovia",
+  "climate": "tropical",
+  "neighbours": [
+   "SLE",
+   "CIV"
+  ]
+ },
+ "LSO": {
+  "name": "Lesotho",
+  "title": "Lesotho",
+  "continent": "Africa",
+  "label": [
+   28.246639,
+   -29.480158
+  ],
+  "pop": 2125268,
+  "capital": "Maseru",
+  "climate": "highland",
+  "neighbours": [
+   "ZAF",
+   "SWZ"
+  ]
+ },
+ "LBN": {
+  "name": "Lebanon",
+  "title": "Lebanon",
+  "continent": "Asia",
+  "label": [
+   35.992892,
+   34.133368
+  ],
+  "pop": 6855713,
+  "capital": "Beirut",
+  "climate": "mediterranean",
+  "neighbours": [
+   "PSE",
+   "SYR"
+  ]
+ },
+ "LVA": {
+  "name": "Latvia",
+  "title": "Latvia",
+  "continent": "Europe",
+  "label": [
+   25.458723,
+   57.066872
+  ],
+  "pop": 1912789,
+  "capital": "Riga",
+  "climate": "boreal",
+  "neighbours": [
+   "LTU",
+   "EST"
+  ]
+ },
+ "LAO": {
+  "name": "Laos",
+  "title": "Laos",
+  "continent": "Asia",
+  "label": [
+   102.533912,
+   19.431821
+  ],
+  "pop": 7169455,
+  "capital": "Vientiane",
+  "climate": "tropical",
+  "neighbours": [
+   "THA",
+   "VNM"
+  ]
+ },
+ "KGZ": {
+  "name": "Kyrgyzstan",
+  "title": "Kyrgyzstan",
+  "continent": "Asia",
+  "label": [
+   74.532637,
+   41.66854
+  ],
+  "pop": 6456900,
+  "capital": "Bishkek",
+  "climate": "highland",
+  "neighbours": [
+   "UZB",
+   "TJK"
+  ]
+ },
+ "KWT": {
+  "name": "Kuwait",
+  "title": "Kuwait",
+  "continent": "Asia",
+  "label": [
+   47.313999,
+   29.413628
+  ],
+  "pop": 4207083,
+  "capital": "Kuwait City",
+  "climate": "arid",
+  "neighbours": [
+   "IRQ",
+   "BHR"
+  ]
+ },
+ "KOS": {
+  "name": "Kosovo",
+  "title": "Kosovo",
+  "continent": "Europe",
+  "label": [
+   20.860719,
+   42.593587
+  ],
+  "pop": 1794248,
+  "capital": "Pristina",
+  "climate": "temperate",
+  "neighbours": [
+   "MNE",
+   "MKD"
+  ]
+ },
+ "KIR": {
+  "name": "Kiribati",
+  "title": "Kiribati",
+  "continent": "Oceania",
+  "label": [
+   -157.384577,
+   1.820437
+  ],
+  "pop": 117606,
+  "capital": "Tarawa",
+  "climate": "tropical",
+  "neighbours": [
+   "WSM",
+   "TUV"
+  ]
+ },
+ "KEN": {
+  "name": "Kenya",
+  "title": "Kenya",
+  "continent": "Africa",
+  "label": [
+   37.907632,
+   0.549043
+  ],
+  "pop": 52573973,
+  "capital": "Nairobi",
+  "climate": "steppe",
+  "neighbours": [
+   "UGA",
+   "TZA"
+  ]
+ },
+ "KAZ": {
+  "name": "Kazakhstan",
+  "title": "Kazakhstan",
+  "continent": "Asia",
+  "label": [
+   68.685548,
+   49.054149
+  ],
+  "pop": 18513930,
+  "capital": "Nur-Sultan",
+  "climate": "steppe",
+  "neighbours": [
+   "UZB",
+   "KGZ"
+  ]
+ },
+ "JOR": {
+  "name": "Jordan",
+  "title": "Jordan",
+  "continent": "Asia",
+  "label": [
+   36.375991,
+   30.805025
+  ],
+  "pop": 10101694,
+  "capital": "Amman",
+  "climate": "arid",
+  "neighbours": [
+   "ISR",
+   "PSE"
+  ],
+  "landmark": "petra"
+ },
+ "JPN": {
+  "name": "Japan",
+  "title": "Japan",
+  "continent": "Asia",
+  "label": [
+   138.44217,
+   36.142538
+  ],
+  "pop": 126264931,
+  "capital": "Tokyo",
+  "climate": "temperate",
+  "neighbours": [
+   "PRK",
+   "KOR"
+  ],
+  "landmark": "fuji"
+ },
+ "JAM": {
+  "name": "Jamaica",
+  "title": "Jamaica",
+  "continent": "North America",
+  "label": [
+   -77.318767,
+   18.137124
+  ],
+  "pop": 2948279,
+  "capital": "Kingston",
+  "climate": "tropical",
+  "neighbours": [
+   "CUB",
+   "HTI"
+  ]
+ },
+ "ITA": {
+  "name": "Italy",
+  "title": "Italy",
+  "continent": "Europe",
+  "label": [
+   11.076907,
+   44.732482
+  ],
+  "pop": 60297396,
+  "capital": "Rome",
+  "climate": "mediterranean",
+  "neighbours": [
+   "LIE",
+   "SMR"
+  ]
+ },
+ "ISR": {
+  "name": "Israel",
+  "title": "Israel",
+  "continent": "Asia",
+  "label": [
+   34.847915,
+   30.911148
+  ],
+  "pop": 9053300,
+  "capital": "Jerusalem",
+  "climate": "mediterranean",
+  "neighbours": [
+   "PSE",
+   "JOR"
+  ]
+ },
+ "PSE": {
+  "name": "Palestine",
+  "title": "Palestine",
+  "continent": "Asia",
+  "label": [
+   35.291341,
+   32.047431
+  ],
+  "pop": 4685306,
+  "capital": "Ramallah",
+  "climate": "mediterranean",
+  "neighbours": [
+   "ISR",
+   "JOR"
+  ]
+ },
+ "IRL": {
+  "name": "Ireland",
+  "title": "Ireland",
+  "continent": "Europe",
+  "label": [
+   -7.798588,
+   53.078726
+  ],
+  "pop": 4941444,
+  "capital": "Dublin",
+  "climate": "temperate",
+  "neighbours": [
+   "GBR",
+   "BEL"
+  ]
+ },
+ "IRQ": {
+  "name": "Iraq",
+  "title": "Iraq",
+  "continent": "Asia",
+  "label": [
+   43.26181,
+   33.09403
+  ],
+  "pop": 39309783,
+  "capital": "Baghdad",
+  "climate": "arid",
+  "neighbours": [
+   "SYR",
+   "KWT"
+  ]
+ },
+ "IRN": {
+  "name": "Iran",
+  "title": "Iran",
+  "continent": "Asia",
+  "label": [
+   54.931495,
+   32.166225
+  ],
+  "pop": 82913906,
+  "capital": "Tehran",
+  "climate": "arid",
+  "neighbours": [
+   "KWT",
+   "BHR"
+  ]
+ },
+ "IDN": {
+  "name": "Indonesia",
+  "title": "Indonesia",
+  "continent": "Asia",
+  "label": [
+   101.892949,
+   -0.954404
+  ],
+  "pop": 270625568,
+  "capital": "Jakarta",
+  "climate": "tropical",
+  "neighbours": [
+   "SGP",
+   "MYS"
+  ]
+ },
+ "IND": {
+  "name": "India",
+  "title": "India",
+  "continent": "Asia",
+  "label": [
+   79.358105,
+   22.686852
+  ],
+  "pop": 1366417754,
+  "capital": "New Delhi",
+  "climate": "tropical",
+  "neighbours": [
+   "NPL",
+   "BGD"
+  ],
+  "landmark": "taj"
+ },
+ "ISL": {
+  "name": "Iceland",
+  "title": "Iceland",
+  "continent": "Europe",
+  "label": [
+   -18.673711,
+   64.779286
+  ],
+  "pop": 361313,
+  "capital": "Reykjavík",
+  "climate": "polar",
+  "neighbours": [
+   "IRL",
+   "NOR"
+  ]
+ },
+ "HUN": {
+  "name": "Hungary",
+  "title": "Hungary",
+  "continent": "Europe",
+  "label": [
+   19.447867,
+   47.086841
+  ],
+  "pop": 9769949,
+  "capital": "Budapest",
+  "climate": "temperate",
+  "neighbours": [
+   "HRV",
+   "SVK"
+  ]
+ },
+ "HND": {
+  "name": "Honduras",
+  "title": "Honduras",
+  "continent": "North America",
+  "label": [
+   -86.887604,
+   14.794801
+  ],
+  "pop": 9746117,
+  "capital": "Tegucigalpa",
+  "climate": "tropical",
+  "neighbours": [
+   "SLV",
+   "NIC"
+  ]
+ },
+ "HTI": {
+  "name": "Haiti",
+  "title": "Haiti",
+  "continent": "North America",
+  "label": [
+   -72.224051,
+   19.263784
+  ],
+  "pop": 11263077,
+  "capital": "Port-au-Prince",
+  "climate": "tropical",
+  "neighbours": [
+   "JAM",
+   "DOM"
+  ]
+ },
+ "GUY": {
+  "name": "Guyana",
+  "title": "Guyana",
+  "continent": "South America",
+  "label": [
+   -58.942643,
+   5.124317
+  ],
+  "pop": 782766,
+  "capital": "Georgetown",
+  "climate": "tropical",
+  "neighbours": [
+   "VEN",
+   "SUR"
+  ]
+ },
+ "GNB": {
+  "name": "Guinea-Bissau",
+  "title": "Guinea-Bissau",
+  "continent": "Africa",
+  "label": [
+   -14.52413,
+   12.163712
+  ],
+  "pop": 1920922,
+  "capital": "Bissau",
+  "climate": "tropical",
+  "neighbours": [
+   "GMB",
+   "SEN"
+  ]
+ },
+ "GIN": {
+  "name": "Guinea",
+  "title": "Guinea",
+  "continent": "Africa",
+  "label": [
+   -10.016402,
+   10.618516
+  ],
+  "pop": 12771246,
+  "capital": "Conakry",
+  "climate": "tropical",
+  "neighbours": [
+   "SLE",
+   "LBR"
+  ]
+ },
+ "GTM": {
+  "name": "Guatemala",
+  "title": "Guatemala",
+  "continent": "North America",
+  "label": [
+   -90.497134,
+   14.982133
+  ],
+  "pop": 16604026,
+  "capital": "Guatemala City",
+  "climate": "tropical",
+  "neighbours": [
+   "SLV",
+   "BLZ"
+  ]
+ },
+ "GRD": {
+  "name": "Grenada",
+  "title": "Grenada",
+  "continent": "North America",
+  "label": [
+   -61.680461,
+   12.113156
+  ],
+  "pop": 112003,
+  "capital": "Saint George's",
+  "climate": "tropical",
+  "neighbours": [
+   "VCT",
+   "TTO"
+  ]
+ },
+ "GRC": {
+  "name": "Greece",
+  "title": "Greece",
+  "continent": "Europe",
+  "label": [
+   21.72568,
+   39.492763
+  ],
+  "pop": 10716322,
+  "capital": "Athens",
+  "climate": "mediterranean",
+  "neighbours": [
+   "ALB",
+   "MKD"
+  ]
+ },
+ "GHA": {
+  "name": "Ghana",
+  "title": "Ghana",
+  "continent": "Africa",
+  "label": [
+   -1.036941,
+   7.717639
+  ],
+  "pop": 30417856,
+  "capital": "Accra",
+  "climate": "tropical",
+  "neighbours": [
+   "TGO",
+   "BEN"
+  ]
+ },
+ "DEU": {
+  "name": "Germany",
+  "title": "Germany",
+  "continent": "Europe",
+  "label": [
+   9.678348,
+   50.961733
+  ],
+  "pop": 83132799,
+  "capital": "Berlin",
+  "climate": "temperate",
+  "neighbours": [
+   "NLD",
+   "LUX"
+  ]
+ },
+ "GEO": {
+  "name": "Georgia",
+  "title": "Georgia",
+  "continent": "Asia",
+  "label": [
+   43.735724,
+   41.870087
+  ],
+  "pop": 3720382,
+  "capital": "Tbilisi",
+  "climate": "temperate",
+  "neighbours": [
+   "ARM",
+   "AZE"
+  ]
+ },
+ "GMB": {
+  "name": "Gambia",
+  "title": "Gambia",
+  "continent": "Africa",
+  "label": [
+   -14.998318,
+   13.641721
+  ],
+  "pop": 2347706,
+  "capital": "Banjul",
+  "climate": "steppe",
+  "neighbours": [
+   "SEN",
+   "GNB"
+  ]
+ },
+ "GAB": {
+  "name": "Gabon",
+  "title": "Gabon",
+  "continent": "Africa",
+  "label": [
+   11.835939,
+   -0.437739
+  ],
+  "pop": 2172579,
+  "capital": "Libreville",
+  "climate": "tropical",
+  "neighbours": [
+   "GNQ",
+   "COG"
+  ]
+ },
+ "FRA": {
+  "name": "France",
+  "title": "France",
+  "continent": "Europe",
+  "label": [
+   2.552275,
+   46.696113
+  ],
+  "pop": 67059887,
+  "capital": "Paris",
+  "climate": "temperate",
+  "neighbours": [
+   "LUX",
+   "CHE"
+  ]
+ },
+ "SPM": {
+  "name": "St. Pierre and Miquelon",
+  "title": "Saint Pierre and Miquelon",
+  "continent": "North America",
+  "label": [
+   -56.332352,
+   47.040344
+  ],
+  "pop": 5997,
+  "capital": null,
+  "climate": "boreal",
+  "neighbours": [
+   "BHS",
+   "ISL"
+  ]
+ },
+ "WLF": {
+  "name": "Wallis and Futuna Is.",
+  "title": "Wallis and Futuna",
+  "continent": "Oceania",
+  "label": [
+   -178.137436,
+   -14.286415
+  ],
+  "pop": 11558,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "WSM",
+   "FJI"
+  ]
+ },
+ "MAF": {
+  "name": "St-Martin",
+  "title": "Saint Martin",
+  "continent": "North America",
+  "label": [
+   -63.049399,
+   18.081302
+  ],
+  "pop": 38002,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "KNA",
+   "ATG"
+  ]
+ },
+ "BLM": {
+  "name": "St-Barthélemy",
+  "title": "Saint Barthelemy",
+  "continent": "North America",
+  "label": [
+   -62.833193,
+   17.901987
+  ],
+  "pop": 9961,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "KNA",
+   "ATG"
+  ]
+ },
+ "PYF": {
+  "name": "Fr. Polynesia",
+  "title": "French Polynesia",
+  "continent": "Oceania",
+  "label": [
+   -149.46157,
+   -17.628081
+  ],
+  "pop": 279287,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "WSM",
+   "KIR"
+  ]
+ },
+ "NCL": {
+  "name": "New Caledonia",
+  "title": "New Caledonia",
+  "continent": "Oceania",
+  "label": [
+   165.084004,
+   -21.064697
+  ],
+  "pop": 287800,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "VUT",
+   "FJI"
+  ]
+ },
+ "ATF": {
+  "name": "Fr. S. Antarctic Lands",
+  "title": "French Southern and Antarctic Lands",
+  "continent": "Seven seas (open ocean)",
+  "label": [
+   69.122136,
+   -49.303721
+  ],
+  "pop": 140,
+  "capital": null,
+  "climate": "polar",
+  "neighbours": [
+   "MDG",
+   "MUS"
+  ]
+ },
+ "ALD": {
+  "name": "Åland",
+  "title": "Aland",
+  "continent": "Europe",
+  "label": [
+   19.869671,
+   60.156467
+  ],
+  "pop": 29884,
+  "capital": null,
+  "climate": "boreal",
+  "neighbours": [
+   "LVA",
+   "EST"
+  ]
+ },
+ "FIN": {
+  "name": "Finland",
+  "title": "Finland",
+  "continent": "Europe",
+  "label": [
+   27.276449,
+   63.252361
+  ],
+  "pop": 5520314,
+  "capital": "Helsinki",
+  "climate": "boreal",
+  "neighbours": [
+   "SWE",
+   "EST"
+  ]
+ },
+ "FJI": {
+  "name": "Fiji",
+  "title": "Fiji",
+  "continent": "Oceania",
+  "label": [
+   177.975427,
+   -17.826099
+  ],
+  "pop": 889953,
+  "capital": "Suva",
+  "climate": "tropical",
+  "neighbours": [
+   "TON",
+   "TUV"
+  ]
+ },
+ "ETH": {
+  "name": "Ethiopia",
+  "title": "Ethiopia",
+  "continent": "Africa",
+  "label": [
+   39.0886,
+   8.032795
+  ],
+  "pop": 112078730,
+  "capital": "Addis Ababa",
+  "climate": "highland",
+  "neighbours": [
+   "DJI",
+   "SOM"
+  ]
+ },
+ "EST": {
+  "name": "Estonia",
+  "title": "Estonia",
+  "continent": "Europe",
+  "label": [
+   25.867126,
+   58.724865
+  ],
+  "pop": 1326590,
+  "capital": "Tallinn",
+  "climate": "boreal",
+  "neighbours": [
+   "LTU",
+   "LVA"
+  ]
+ },
+ "ERI": {
+  "name": "Eritrea",
+  "title": "Eritrea",
+  "continent": "Africa",
+  "label": [
+   38.285566,
+   15.787401
+  ],
+  "pop": 6081196,
+  "capital": "Asmara",
+  "climate": "arid",
+  "neighbours": [
+   "DJI",
+   "YEM"
+  ]
+ },
+ "GNQ": {
+  "name": "Eq. Guinea",
+  "title": "Equatorial Guinea",
+  "continent": "Africa",
+  "label": [
+   8.9902,
+   2.333
+  ],
+  "pop": 1355986,
+  "capital": "Malabo",
+  "climate": "tropical",
+  "neighbours": [
+   "STP",
+   "GAB"
+  ]
+ },
+ "SLV": {
+  "name": "El Salvador",
+  "title": "El Salvador",
+  "continent": "North America",
+  "label": [
+   -88.890124,
+   13.685371
+  ],
+  "pop": 6453553,
+  "capital": "San Salvador",
+  "climate": "tropical",
+  "neighbours": [
+   "GTM",
+   "HND"
+  ]
+ },
+ "EGY": {
+  "name": "Egypt",
+  "title": "Egypt",
+  "continent": "Africa",
+  "label": [
+   29.445837,
+   26.186173
+  ],
+  "pop": 100388073,
+  "capital": "Cairo",
+  "climate": "arid",
+  "neighbours": [
+   "ISR",
+   "JOR"
+  ],
+  "landmark": "giza"
+ },
+ "ECU": {
+  "name": "Ecuador",
+  "title": "Ecuador",
+  "continent": "South America",
+  "label": [
+   -78.188375,
+   -1.259076
+  ],
+  "pop": 17373662,
+  "capital": "Quito",
+  "climate": "tropical",
+  "neighbours": [
+   "PAN",
+   "COL"
+  ]
+ },
+ "DOM": {
+  "name": "Dominican Rep.",
+  "title": "Dominican Republic",
+  "continent": "North America",
+  "label": [
+   -70.653998,
+   19.104137
+  ],
+  "pop": 10738958,
+  "capital": "Santo Domingo",
+  "climate": "tropical",
+  "neighbours": [
+   "JAM",
+   "HTI"
+  ]
+ },
+ "DMA": {
+  "name": "Dominica",
+  "title": "Dominica",
+  "continent": "North America",
+  "label": [
+   -61.344958,
+   15.458829
+  ],
+  "pop": 71808,
+  "capital": "Roseau",
+  "climate": "tropical",
+  "neighbours": [
+   "ATG",
+   "LCA"
+  ]
+ },
+ "DJI": {
+  "name": "Djibouti",
+  "title": "Djibouti",
+  "continent": "Africa",
+  "label": [
+   42.498825,
+   11.976343
+  ],
+  "pop": 973560,
+  "capital": "Djibouti",
+  "climate": "arid",
+  "neighbours": [
+   "ETH",
+   "YEM"
+  ]
+ },
+ "GRL": {
+  "name": "Greenland",
+  "title": "Greenland",
+  "continent": "North America",
+  "label": [
+   -39.335251,
+   74.319387
+  ],
+  "pop": 56225,
+  "capital": null,
+  "climate": "polar",
+  "neighbours": [
+   "ISL",
+   "SWE"
+  ]
+ },
+ "FRO": {
+  "name": "Faeroe Is.",
+  "title": "Faroe Islands",
+  "continent": "Europe",
+  "label": [
+   -7.058429,
+   62.185604
+  ],
+  "pop": 48678,
+  "capital": null,
+  "climate": "boreal",
+  "neighbours": [
+   "ISL",
+   "NOR"
+  ]
+ },
+ "DNK": {
+  "name": "Denmark",
+  "title": "Denmark",
+  "continent": "Europe",
+  "label": [
+   9.018163,
+   55.966965
+  ],
+  "pop": 5818553,
+  "capital": "København",
+  "climate": "temperate",
+  "neighbours": [
+   "NLD",
+   "DEU"
+  ]
+ },
+ "CZE": {
+  "name": "Czechia",
+  "title": "Czechia",
+  "continent": "Europe",
+  "label": [
+   15.377555,
+   49.882364
+  ],
+  "pop": 10669709,
+  "capital": "Prague",
+  "climate": "temperate",
+  "neighbours": [
+   "AUT",
+   "SVK"
+  ]
+ },
+ "CYP": {
+  "name": "Cyprus",
+  "title": "Cyprus",
+  "continent": "Asia",
+  "label": [
+   33.084182,
+   34.913329
+  ],
+  "pop": 1198575,
+  "capital": "Nicosia",
+  "climate": "mediterranean",
+  "neighbours": [
+   "PSE",
+   "LBN"
+  ]
+ },
+ "CUB": {
+  "name": "Cuba",
+  "title": "Cuba",
+  "continent": "North America",
+  "label": [
+   -77.975855,
+   21.334024
+  ],
+  "pop": 11333483,
+  "capital": "Havana",
+  "climate": "tropical",
+  "neighbours": [
+   "JAM",
+   "BHS"
+  ]
+ },
+ "HRV": {
+  "name": "Croatia",
+  "title": "Croatia",
+  "continent": "Europe",
+  "label": [
+   16.37241,
+   45.805799
+  ],
+  "pop": 4067500,
+  "capital": "Zagreb",
+  "climate": "temperate",
+  "neighbours": [
+   "SVN",
+   "BIH"
+  ]
+ },
+ "CIV": {
+  "name": "Côte d'Ivoire",
+  "title": "Côte d'Ivoire",
+  "continent": "Africa",
+  "label": [
+   -5.568618,
+   7.49139
+  ],
+  "pop": 25716544,
+  "capital": "Yamoussoukro",
+  "climate": "tropical",
+  "neighbours": [
+   "LBR",
+   "GHA"
+  ]
+ },
+ "CRI": {
+  "name": "Costa Rica",
+  "title": "Costa Rica",
+  "continent": "North America",
+  "label": [
+   -84.077922,
+   10.0651
+  ],
+  "pop": 5047561,
+  "capital": "San José",
+  "climate": "tropical",
+  "neighbours": [
+   "NIC",
+   "PAN"
+  ]
+ },
+ "COD": {
+  "name": "Dem. Rep. Congo",
+  "title": "Democratic Republic of the Congo",
+  "continent": "Africa",
+  "label": [
+   23.458829,
+   -1.858167
+  ],
+  "pop": 86790567,
+  "capital": "Kinshasa",
+  "climate": "tropical",
+  "neighbours": [
+   "BDI",
+   "RWA"
+  ]
+ },
+ "COG": {
+  "name": "Congo",
+  "title": "Republic of the Congo",
+  "continent": "Africa",
+  "label": [
+   15.9005,
+   0.142331
+  ],
+  "pop": 5380508,
+  "capital": "Brazzaville",
+  "climate": "tropical",
+  "neighbours": [
+   "GAB",
+   "CMR"
+  ]
+ },
+ "COM": {
+  "name": "Comoros",
+  "title": "Comoros",
+  "continent": "Africa",
+  "label": [
+   43.318094,
+   -11.727683
+  ],
+  "pop": 850886,
+  "capital": "Moroni",
+  "climate": "tropical",
+  "neighbours": [
+   "MOZ",
+   "MDG"
+  ]
+ },
+ "COL": {
+  "name": "Colombia",
+  "title": "Colombia",
+  "continent": "South America",
+  "label": [
+   -73.174347,
+   3.373111
+  ],
+  "pop": 50339443,
+  "capital": "Bogota",
+  "climate": "tropical",
+  "neighbours": [
+   "PAN",
+   "ECU"
+  ]
+ },
+ "CHN": {
+  "name": "China",
+  "title": "China",
+  "continent": "Asia",
+  "label": [
+   106.337289,
+   32.498178
+  ],
+  "pop": 1397715000,
+  "capital": "Beijing",
+  "climate": "tropical",
+  "bands": {
+   "axis": "lon",
+   "stops": [
+    [
+     80,
+     "arid"
+    ],
+    [
+     88,
+     "highland"
+    ],
+    [
+     98,
+     "highland"
+    ],
+    [
+     106,
+     "temperate"
+    ],
+    [
+     116,
+     "temperate"
+    ]
+   ]
+  },
+  "neighbours": [
+   "LAO",
+   "VNM"
+  ],
+  "landmark": "greatwall"
+ },
+ "MAC": {
+  "name": "Macao",
+  "title": "Macao S.A.R",
+  "continent": "Asia",
+  "label": [
+   113.556038,
+   22.129735
+  ],
+  "pop": 640445,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "LAO",
+   "VNM"
+  ]
+ },
+ "HKG": {
+  "name": "Hong Kong",
+  "title": "Hong Kong S.A.R.",
+  "continent": "Asia",
+  "label": [
+   114.097769,
+   22.448829
+  ],
+  "pop": 7507400,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "LAO",
+   "VNM"
+  ]
+ },
+ "CHL": {
+  "name": "Chile",
+  "title": "Chile",
+  "continent": "South America",
+  "label": [
+   -72.318871,
+   -38.151771
+  ],
+  "pop": 18952038,
+  "capital": "Santiago",
+  "climate": "mediterranean",
+  "neighbours": [
+   "ARG",
+   "URY"
+  ],
+  "landmark": "moai"
+ },
+ "TCD": {
+  "name": "Chad",
+  "title": "Chad",
+  "continent": "Africa",
+  "label": [
+   18.645041,
+   15.142959
+  ],
+  "pop": 15946876,
+  "capital": "N'Djamena",
+  "climate": "arid",
+  "neighbours": [
+   "NER",
+   "CAF"
+  ]
+ },
+ "CAF": {
+  "name": "Central African Rep.",
+  "title": "Central African Republic",
+  "continent": "Africa",
+  "label": [
+   20.906897,
+   6.989681
+  ],
+  "pop": 4745185,
+  "capital": "Bangui",
+  "climate": "steppe",
+  "neighbours": [
+   "COG",
+   "TCD"
+  ]
+ },
+ "CPV": {
+  "name": "Cabo Verde",
+  "title": "Cabo Verde",
+  "continent": "Africa",
+  "label": [
+   -23.639434,
+   15.074761
+  ],
+  "pop": 549935,
+  "capital": "Praia",
+  "climate": "arid",
+  "neighbours": [
+   "GMB",
+   "SEN"
+  ]
+ },
+ "CAN": {
+  "name": "Canada",
+  "title": "Canada",
+  "continent": "North America",
+  "label": [
+   -101.9107,
+   60.324287
+  ],
+  "pop": 37589262,
+  "capital": "Ottawa",
+  "climate": "boreal",
+  "bands": {
+   "axis": "lat",
+   "stops": [
+    [
+     46,
+     "temperate"
+    ],
+    [
+     53,
+     "boreal"
+    ],
+    [
+     62,
+     "boreal"
+    ],
+    [
+     69,
+     "polar"
+    ]
+   ]
+  },
+  "neighbours": [
+   "USA",
+   "ISL"
+  ]
+ },
+ "CMR": {
+  "name": "Cameroon",
+  "title": "Cameroon",
+  "continent": "Africa",
+  "label": [
+   12.473488,
+   4.585041
+  ],
+  "pop": 25876380,
+  "capital": "Yaoundé",
+  "climate": "tropical",
+  "neighbours": [
+   "GNQ",
+   "GAB"
+  ]
+ },
+ "KHM": {
+  "name": "Cambodia",
+  "title": "Cambodia",
+  "continent": "Asia",
+  "label": [
+   104.50487,
+   12.647584
+  ],
+  "pop": 16486542,
+  "capital": "Phnom Penh",
+  "climate": "tropical",
+  "neighbours": [
+   "THA",
+   "LAO"
+  ],
+  "landmark": "angkor"
+ },
+ "MMR": {
+  "name": "Myanmar",
+  "title": "Myanmar",
+  "continent": "Asia",
+  "label": [
+   95.804497,
+   21.573855
+  ],
+  "pop": 54045420,
+  "capital": "Naypyidaw",
+  "climate": "tropical",
+  "neighbours": [
+   "BGD",
+   "LAO"
+  ]
+ },
+ "BDI": {
+  "name": "Burundi",
+  "title": "Burundi",
+  "continent": "Africa",
+  "label": [
+   29.917086,
+   -3.332836
+  ],
+  "pop": 11530580,
+  "capital": "Bujumbura",
+  "climate": "highland",
+  "neighbours": [
+   "RWA",
+   "TZA"
+  ]
+ },
+ "BFA": {
+  "name": "Burkina Faso",
+  "title": "Burkina Faso",
+  "continent": "Africa",
+  "label": [
+   -1.36388,
+   12.673048
+  ],
+  "pop": 20321378,
+  "capital": "Ouagadougou",
+  "climate": "steppe",
+  "neighbours": [
+   "TGO",
+   "BEN"
+  ]
+ },
+ "BGR": {
+  "name": "Bulgaria",
+  "title": "Bulgaria",
+  "continent": "Europe",
+  "label": [
+   25.15709,
+   42.508785
+  ],
+  "pop": 6975761,
+  "capital": "Sofia",
+  "climate": "temperate",
+  "neighbours": [
+   "MKD",
+   "ROU"
+  ]
+ },
+ "BRN": {
+  "name": "Brunei",
+  "title": "Brunei",
+  "continent": "Asia",
+  "label": [
+   114.551943,
+   4.448298
+  ],
+  "pop": 433285,
+  "capital": "Bandar Seri Begawan",
+  "climate": "tropical",
+  "neighbours": [
+   "MYS",
+   "PHL"
+  ]
+ },
+ "BRA": {
+  "name": "Brazil",
+  "title": "Brazil",
+  "continent": "South America",
+  "label": [
+   -49.55945,
+   -12.098687
+  ],
+  "pop": 211049527,
+  "capital": "Brasília",
+  "climate": "tropical",
+  "bands": {
+   "axis": "lat",
+   "stops": [
+    [
+     -14,
+     "tropical"
+    ],
+    [
+     -22,
+     "tropical"
+    ],
+    [
+     -28,
+     "mediterranean"
+    ]
+   ]
+  },
+  "neighbours": [
+   "BOL",
+   "PRY"
+  ]
+ },
+ "BWA": {
+  "name": "Botswana",
+  "title": "Botswana",
+  "continent": "Africa",
+  "label": [
+   24.179216,
+   -22.102634
+  ],
+  "pop": 2303697,
+  "capital": "Gaborone",
+  "climate": "steppe",
+  "neighbours": [
+   "NAM",
+   "ZWE"
+  ]
+ },
+ "BIH": {
+  "name": "Bosnia and Herz.",
+  "title": "Bosnia and Herzegovina",
+  "continent": "Europe",
+  "label": [
+   18.06841,
+   44.091051
+  ],
+  "pop": 3301000,
+  "capital": "Sarajevo",
+  "climate": "temperate",
+  "neighbours": [
+   "MNE",
+   "SRB"
+  ]
+ },
+ "BOL": {
+  "name": "Bolivia",
+  "title": "Bolivia",
+  "continent": "South America",
+  "label": [
+   -64.593433,
+   -16.666015
+  ],
+  "pop": 11513100,
+  "capital": "La Paz",
+  "climate": "highland",
+  "neighbours": [
+   "PER",
+   "PRY"
+  ]
+ },
+ "BTN": {
+  "name": "Bhutan",
+  "title": "Bhutan",
+  "continent": "Asia",
+  "label": [
+   90.040294,
+   27.536685
+  ],
+  "pop": 763092,
+  "capital": "Thimphu",
+  "climate": "highland",
+  "neighbours": [
+   "NPL",
+   "BGD"
+  ]
+ },
+ "BEN": {
+  "name": "Benin",
+  "title": "Benin",
+  "continent": "Africa",
+  "label": [
+   2.352018,
+   10.324775
+  ],
+  "pop": 11801151,
+  "capital": "Cotonou",
+  "climate": "tropical",
+  "neighbours": [
+   "GHA",
+   "TGO"
+  ]
+ },
+ "BLZ": {
+  "name": "Belize",
+  "title": "Belize",
+  "continent": "North America",
+  "label": [
+   -88.712962,
+   17.202068
+  ],
+  "pop": 390353,
+  "capital": "Belmopan",
+  "climate": "tropical",
+  "neighbours": [
+   "GTM",
+   "HND"
+  ]
+ },
+ "BEL": {
+  "name": "Belgium",
+  "title": "Belgium",
+  "continent": "Europe",
+  "label": [
+   4.800448,
+   50.785392
+  ],
+  "pop": 11484055,
+  "capital": "Brussels",
+  "climate": "temperate",
+  "neighbours": [
+   "NLD",
+   "LUX"
+  ]
+ },
+ "BLR": {
+  "name": "Belarus",
+  "title": "Belarus",
+  "continent": "Europe",
+  "label": [
+   28.417701,
+   53.821888
+  ],
+  "pop": 9466856,
+  "capital": "Minsk",
+  "climate": "temperate",
+  "neighbours": [
+   "LTU",
+   "LVA"
+  ]
+ },
+ "BRB": {
+  "name": "Barbados",
+  "title": "Barbados",
+  "continent": "North America",
+  "label": [
+   -59.568966,
+   13.163709
+  ],
+  "pop": 287025,
+  "capital": "Bridgetown",
+  "climate": "tropical",
+  "neighbours": [
+   "VCT",
+   "LCA"
+  ]
+ },
+ "BGD": {
+  "name": "Bangladesh",
+  "title": "Bangladesh",
+  "continent": "Asia",
+  "label": [
+   89.684963,
+   24.214956
+  ],
+  "pop": 163046161,
+  "capital": "Dhaka",
+  "climate": "tropical",
+  "neighbours": [
+   "BTN",
+   "MMR"
+  ]
+ },
+ "BHR": {
+  "name": "Bahrain",
+  "title": "Bahrain",
+  "continent": "Asia",
+  "label": [
+   50.554816,
+   26.055972
+  ],
+  "pop": 1641172,
+  "capital": "Manama",
+  "climate": "arid",
+  "neighbours": [
+   "KWT",
+   "QAT"
+  ]
+ },
+ "BHS": {
+  "name": "Bahamas",
+  "title": "Bahamas",
+  "continent": "North America",
+  "label": [
+   -77.146688,
+   26.401789
+  ],
+  "pop": 389482,
+  "capital": "Nassau",
+  "climate": "tropical",
+  "neighbours": [
+   "CUB",
+   "JAM"
+  ]
+ },
+ "AZE": {
+  "name": "Azerbaijan",
+  "title": "Azerbaijan",
+  "continent": "Asia",
+  "label": [
+   47.210994,
+   40.402387
+  ],
+  "pop": 10023318,
+  "capital": "Baku",
+  "climate": "steppe",
+  "neighbours": [
+   "GEO",
+   "ARM"
+  ]
+ },
+ "AUT": {
+  "name": "Austria",
+  "title": "Austria",
+  "continent": "Europe",
+  "label": [
+   14.130515,
+   47.518859
+  ],
+  "pop": 8877067,
+  "capital": "Vienna",
+  "climate": "temperate",
+  "neighbours": [
+   "SVN",
+   "HRV"
+  ]
+ },
+ "AUS": {
+  "name": "Australia",
+  "title": "Australia",
+  "continent": "Oceania",
+  "label": [
+   134.04972,
+   -24.129522
+  ],
+  "pop": 25364307,
+  "capital": "Canberra",
+  "climate": "arid",
+  "bands": {
+   "axis": "lat",
+   "stops": [
+    [
+     -14,
+     "tropical"
+    ],
+    [
+     -20,
+     "arid"
+    ],
+    [
+     -30,
+     "arid"
+    ],
+    [
+     -36,
+     "temperate"
+    ]
+   ]
+  },
+  "neighbours": [
+   "TLS",
+   "PNG"
+  ],
+  "landmark": "uluru"
+ },
+ "IOA": {
+  "name": "Indian Ocean Ter.",
+  "title": "Indian Ocean Territories",
+  "continent": "Asia",
+  "label": [
+   105.67259,
+   -10.490789
+  ],
+  "pop": 2387,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "IDN",
+   "SGP"
+  ]
+ },
+ "HMD": {
+  "name": "Heard I. and McDonald Is.",
+  "title": "Heard Island and McDonald Islands",
+  "continent": "Seven seas (open ocean)",
+  "label": [
+   73.50521,
+   -53.103462
+  ],
+  "pop": 0,
+  "capital": null,
+  "climate": "polar",
+  "neighbours": [
+   "MDG",
+   "MUS"
+  ]
+ },
+ "NFK": {
+  "name": "Norfolk Island",
+  "title": "Norfolk Island",
+  "continent": "Oceania",
+  "label": [
+   167.954531,
+   -29.033042
+  ],
+  "pop": 2169,
+  "capital": null,
+  "climate": "temperate",
+  "neighbours": [
+   "VUT",
+   "NZL"
+  ]
+ },
+ "ATC": {
+  "name": "Ashmore and Cartier Is.",
+  "title": "Ashmore and Cartier Islands",
+  "continent": "Oceania",
+  "label": [
+   123.586368,
+   -12.432571
+  ],
+  "pop": 0,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "TLS",
+   "AUS"
+  ]
+ },
+ "ARM": {
+  "name": "Armenia",
+  "title": "Armenia",
+  "continent": "Asia",
+  "label": [
+   44.800564,
+   40.459077
+  ],
+  "pop": 2957731,
+  "capital": "Yerevan",
+  "climate": "highland",
+  "neighbours": [
+   "GEO",
+   "AZE"
+  ]
+ },
+ "ARG": {
+  "name": "Argentina",
+  "title": "Argentina",
+  "continent": "South America",
+  "label": [
+   -64.173331,
+   -33.501159
+  ],
+  "pop": 44938712,
+  "capital": "Buenos Aires",
+  "climate": "temperate",
+  "neighbours": [
+   "CHL",
+   "URY"
+  ],
+  "landmark": "iguazu"
+ },
+ "ATG": {
+  "name": "Antigua and Barb.",
+  "title": "Antigua and Barbuda",
+  "continent": "North America",
+  "label": [
+   -61.790612,
+   17.352249
+  ],
+  "pop": 97118,
+  "capital": "Saint John's",
+  "climate": "tropical",
+  "neighbours": [
+   "KNA",
+   "DMA"
+  ]
+ },
+ "AGO": {
+  "name": "Angola",
+  "title": "Angola",
+  "continent": "Africa",
+  "label": [
+   17.984249,
+   -12.182762
+  ],
+  "pop": 31825295,
+  "capital": "Luanda",
+  "climate": "steppe",
+  "neighbours": [
+   "NAM",
+   "ZMB"
+  ]
+ },
+ "AND": {
+  "name": "Andorra",
+  "title": "Andorra",
+  "continent": "Europe",
+  "label": [
+   1.539409,
+   42.547643
+  ],
+  "pop": 77142,
+  "capital": "Andorra",
+  "climate": "highland",
+  "neighbours": [
+   "FRA",
+   "MCO"
+  ]
+ },
+ "DZA": {
+  "name": "Algeria",
+  "title": "Algeria",
+  "continent": "Africa",
+  "label": [
+   2.808241,
+   27.397406
+  ],
+  "pop": 43053054,
+  "capital": "Algiers",
+  "climate": "arid",
+  "neighbours": [
+   "MAR",
+   "TUN"
+  ]
+ },
+ "ALB": {
+  "name": "Albania",
+  "title": "Albania",
+  "continent": "Europe",
+  "label": [
+   20.11384,
+   40.654855
+  ],
+  "pop": 2854191,
+  "capital": "Tirana",
+  "climate": "mediterranean",
+  "neighbours": [
+   "MKD",
+   "GRC"
+  ]
+ },
+ "AFG": {
+  "name": "Afghanistan",
+  "title": "Afghanistan",
+  "continent": "Asia",
+  "label": [
+   66.496586,
+   34.164262
+  ],
+  "pop": 38041754,
+  "capital": "Kabul",
+  "climate": "highland",
+  "neighbours": [
+   "PAK",
+   "TJK"
+  ]
+ },
+ "KAS": {
+  "name": "Siachen Glacier",
+  "title": "Siachen Glacier",
+  "continent": "Asia",
+  "label": [
+   77.129553,
+   35.340606
+  ],
+  "pop": 6000,
+  "capital": null,
+  "climate": "polar",
+  "neighbours": [
+   "TJK",
+   "KGZ"
+  ]
+ },
+ "SXM": {
+  "name": "Sint Maarten",
+  "title": "Sint Maarten",
+  "continent": "North America",
+  "label": [
+   -63.070133,
+   18.04088
+  ],
+  "pop": 40733,
+  "capital": null,
+  "climate": "tropical",
+  "neighbours": [
+   "KNA",
+   "ATG"
+  ]
+ },
+ "TUV": {
+  "name": "Tuvalu",
+  "title": "Tuvalu",
+  "continent": "Oceania",
+  "label": [
+   179.209587,
+   -8.513717
+  ],
+  "pop": 11646,
+  "capital": "Funafuti",
+  "climate": "tropical",
+  "neighbours": [
+   "WSM",
+   "FJI"
+  ]
+ }
+}

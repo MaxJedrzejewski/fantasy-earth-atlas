@@ -1,0 +1,18 @@
+[
+  { "id": "liberty", "name": "Statue of Liberty", "iso3": "USA", "lat": 40.6892, "lon": -74.0445, "caption": "New York Harbor, USA. A gift from France, dedicated in 1886.", "symbolId": "lm-liberty", "w": 30 },
+  { "id": "chichen", "name": "Chichén Itzá", "iso3": "MEX", "lat": 20.6829, "lon": -88.5686, "caption": "Yucatán, Mexico. El Castillo's four stairs and top step add up to 365.", "symbolId": "lm-chichen", "w": 52 },
+  { "id": "machu", "name": "Machu Picchu", "iso3": "PER", "lat": -13.1631, "lon": -72.545, "caption": "Cusco region, Peru. An Inca estate built around 1450.", "symbolId": "lm-machu", "w": 52 },
+  { "id": "iguazu", "name": "Iguazu Falls", "iso3": "ARG", "lat": -25.6953, "lon": -54.4367, "caption": "Argentina and Brazil. About 275 drops along nearly 3 km of cliff.", "symbolId": "lm-iguazu", "w": 54 },
+  { "id": "moai", "name": "Moai of Ahu Tongariki", "iso3": "CHL", "lat": -27.1258, "lon": -109.2767, "caption": "Rapa Nui, Chile. Fifteen moai stand on this one platform.", "symbolId": "lm-moai", "w": 50 },
+  { "id": "stonehenge", "name": "Stonehenge", "iso3": "GBR", "lat": 51.1789, "lon": -1.8262, "caption": "Wiltshire, England. Raised in stages from about 3000 BC.", "symbolId": "lm-stonehenge", "w": 54 },
+  { "id": "matterhorn", "name": "Matterhorn", "iso3": "CHE", "lat": 45.9763, "lon": 7.6586, "caption": "Switzerland and Italy. 4,478 m, first climbed in 1865.", "symbolId": "lm-matterhorn", "w": 40 },
+  { "id": "giza", "name": "Pyramids of Giza", "iso3": "EGY", "lat": 29.9792, "lon": 31.1342, "caption": "Giza, Egypt. The Great Pyramid was finished around 2560 BC.", "symbolId": "lm-giza", "w": 56, "offsetNearCapital": true },
+  { "id": "petra", "name": "Petra", "iso3": "JOR", "lat": 30.3216, "lon": 35.4513, "caption": "Ma'an, Jordan. The Treasury was carved into the cliff 2,000 years ago.", "symbolId": "lm-petra", "w": 50 },
+  { "id": "kilimanjaro", "name": "Kilimanjaro", "iso3": "TZA", "lat": -3.0674, "lon": 37.3556, "caption": "Tanzania. 5,895 m, the highest mountain in Africa.", "symbolId": "lm-kilimanjaro", "w": 56 },
+  { "id": "victoria", "name": "Victoria Falls", "iso3": "ZMB", "lat": -17.9243, "lon": 25.8572, "caption": "Zambia and Zimbabwe. Locally Mosi-oa-Tunya, \"the smoke that thunders\".", "symbolId": "lm-victoria", "w": 56 },
+  { "id": "taj", "name": "Taj Mahal", "iso3": "IND", "lat": 27.1751, "lon": 78.0421, "caption": "Agra, India. A marble tomb completed around 1653.", "symbolId": "lm-taj", "w": 52 },
+  { "id": "greatwall", "name": "Great Wall", "iso3": "CHN", "lat": 40.6764, "lon": 117.245, "caption": "Jinshanling, China. This stretch was rebuilt under the Ming in the 1570s.", "symbolId": "lm-greatwall", "w": 56 },
+  { "id": "angkor", "name": "Angkor Wat", "iso3": "KHM", "lat": 13.4125, "lon": 103.867, "caption": "Siem Reap, Cambodia. Built in the early 12th century.", "symbolId": "lm-angkor", "w": 54 },
+  { "id": "fuji", "name": "Mount Fuji", "iso3": "JPN", "lat": 35.3606, "lon": 138.7274, "caption": "Honshu, Japan. 3,776 m, last erupted in 1707.", "symbolId": "lm-fuji", "w": 54 },
+  { "id": "uluru", "name": "Uluru", "iso3": "AUS", "lat": -25.3444, "lon": 131.0369, "caption": "Northern Territory, Australia. Sacred to the Aṉangu, 348 m above the plain.", "symbolId": "lm-uluru", "w": 56 }
+]

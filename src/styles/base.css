@@ -1,0 +1,110 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--parch-char); }
+body { font-family: var(--font-fell); color: var(--ink-900); -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
+button, input { font: inherit; color: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--gilt-500); outline-offset: 2px; }
+
+#sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- sea (screen space) ---------- */
+#sea { position: fixed; inset: 0; background-color: var(--sea-400); background-size: 512px 512px; opacity: 0; }
+#hatch { position: absolute; inset: -2px -520px -2px 0; background-size: 512px 512px; animation: drift 256s linear infinite; }
+@keyframes drift { to { transform: translateX(-512px); } }
+.sea-desat #sea { filter: saturate(.75); transition: filter .6s; }
+#sea { transition: filter .6s; }
+
+/* ---------- stage ---------- */
+#stage { position: fixed; inset: 0; touch-action: none; cursor: grab; outline: none; }
+#stage:active { cursor: grabbing; }
+#stage.over-realm { cursor: pointer; }
+#map, #labels, #sealife, #intro-coast { position: absolute; inset: 0; pointer-events: none; }
+#sealife, #intro-coast { width: 100%; height: 100%; overflow: visible; }
+#intro-coast path { fill: none; stroke: var(--ink-700); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+#banners, #lm-layer, #fx { position: absolute; inset: 0; pointer-events: none; }
+
+/* paper over paint */
+#paper { position: fixed; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .3; background-size: 768px 768px; }
+#grain { position: fixed; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: .12; background-size: 160px 160px; }
+#vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(107,69,32,.35) 100%); }
+#frame { position: fixed; inset: 0; pointer-events: none; will-change: transform; }
+#frame svg { display: block; }
+
+/* ---------- landmarks ---------- */
+.lm { position: absolute; left: 0; top: 0; width: 30px; height: 30px; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; transition: filter .6s, opacity .6s; border-radius: 2px; }
+.lm .lm-art { position: absolute; inset: 0; display: block; }
+.lm svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.lm .lm-shadow { position: absolute; left: 50%; top: 86%; height: 9%; margin-left: -35%; transform-origin: 50% 50%; border-radius: 50%; background: rgba(36,22,10,.22); filter: blur(1.5px); translate: 3px 2px; }
+.lm.drained { filter: sepia(.6) saturate(.4); opacity: .6 !important; }
+.lm .lm-leader { position: absolute; left: 50%; top: calc(56 / 64 * 100%); height: 1px; background: var(--ink-800); transform-origin: 0 50%; display: none; }
+.lm .spatter { position: absolute; left: 50%; top: 80%; width: 3px; height: 3px; margin: -1.5px; border-radius: 50%; background: var(--ink-800); pointer-events: none; }
+.lm:focus-visible { outline-offset: 3px; }
+
+/* caption slip */
+#caption { position: absolute; left: 0; top: 0; max-width: 220px; padding: 8px 12px 9px; background: var(--parch-100); color: var(--ink-900);
+  border: 1px solid var(--ink-700); box-shadow: 0 6px 14px rgba(46,26,9,.3); pointer-events: auto; transform-origin: var(--tail, 50%) 100%;
+  clip-path: polygon(0 3%, 6% 0, 18% 2%, 34% 0, 52% 2%, 70% 0, 86% 2%, 100% 0, 99% 30%, 100% 62%, 99% 100%, 80% 98%, 60% 100%, 40% 98%, 20% 100%, 2% 98%, 0 70%, 1% 36%); }
+#caption::after { content: none; }
+#caption .cap-name { display: block; font-family: var(--font-display); font-size: 15px; letter-spacing: .04em; line-height: 1.2; }
+#caption .cap-line { display: block; font-style: italic; font-size: 13px; line-height: 1.35; margin-top: 3px; color: var(--ink-800); }
+#caption .cap-link { display: inline-block; margin-top: 6px; padding: 2px 0; border: 0; background: none; cursor: pointer;
+  font-family: var(--font-display); font-size: 13px; letter-spacing: .04em; color: var(--ink-900); text-decoration: underline; text-decoration-color: var(--ink-700); text-underline-offset: 3px; }
+#caption .cap-link:hover { text-decoration-thickness: 2px; }
+.caption-tail { position: absolute; }
+
+/* banners */
+.banner { position: absolute; left: 0; top: 0; display: none; transform-origin: var(--ox) var(--oy); filter: drop-shadow(0 2px 1.5px rgba(36,22,10,.5)); }
+.banner svg { display: block; overflow: visible; }
+.banner text { font-family: var(--font-display); font-size: 15px; letter-spacing: .12em; fill: var(--ink-900); }
+
+/* ink drop */
+.ink-drop { position: absolute; width: 56px; height: 56px; margin: -28px; border: 2px solid var(--ink-700); border-radius: 50%; pointer-events: none; }
+
+/* ---------- cartouche ---------- */
+.cartouche { position: fixed; top: 40px; left: 44px; padding: 14px 22px 13px; background: var(--parch-200); color: var(--ink-900);
+  box-shadow: 2px 2px 0 rgba(107,69,32,.4); pointer-events: none; max-width: 360px; }
+.cartouche::before, .cartouche::after { content: ''; position: absolute; pointer-events: none; }
+.cartouche::before { inset: 4px; border: 1px solid var(--ink-700);
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, calc(100% - 10px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 10px) calc(100% - 4px), calc(100% - 10px) 100%, 10px 100%, 10px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 10px 4px); }
+.cartouche::after { inset: 0; border: 1.5px solid var(--ink-700);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+.cartouche h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: .05em; line-height: 1.15; }
+.cartouche p { margin: 4px 0 0; font-style: italic; font-size: 14px; line-height: 1.3; color: var(--ink-800); }
+
+/* ---------- compass ---------- */
+#compass { z-index: 4; position: fixed; left: 50%; top: 62%; width: 150px; height: 150px; margin: -75px 0 0 -75px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
+#compass svg { width: 100%; height: 100%; display: block; overflow: visible; }
+#compass .c-n { font-family: var(--font-display); font-size: 13px; fill: var(--ink-800); }
+#compass.docked:hover .c-needle { transform: rotate(-8deg); transition: transform .22s; }
+#compass .c-needle { transition: transform .22s; }
+
+/* ---------- seek ---------- */
+#seek { z-index: 4; position: fixed; left: 50%; bottom: 44px; width: 300px; margin-left: -150px; opacity: 0; }
+#seek-input { width: 100%; height: 40px; padding: 0 4px; border: 0; border-bottom: 1.5px solid var(--ink-800); background: transparent;
+  font-family: var(--font-display); font-size: 17px; letter-spacing: .04em; color: var(--ink-900); text-align: center; outline: none; }
+#seek-input::placeholder { font-family: var(--font-fell); font-style: italic; color: var(--ink-700); letter-spacing: 0; }
+#seek-input:focus-visible { border-bottom-color: var(--gilt-700); box-shadow: 0 2px 0 var(--gilt-500); }
+#seek::before { content: ''; position: absolute; inset: -6px -16px -2px; background: radial-gradient(ellipse at center, rgba(221,195,140,.85) 30%, rgba(221,195,140,0) 72%); z-index: -1; }
+#seek-results { position: absolute; left: -10px; right: -10px; bottom: 50px; margin: 0; padding: 8px 0; list-style: none; background: var(--parch-100);
+  border: 1px solid var(--ink-700); box-shadow: 0 10px 24px rgba(46,26,9,.4); transform: rotate(-.6deg); }
+#seek-results li { padding: 7px 16px; font-family: var(--font-display); font-size: 15px; letter-spacing: .04em; cursor: pointer; }
+#seek-results li small { font-family: var(--font-fell); font-style: italic; font-size: 13px; letter-spacing: 0; color: var(--ink-700); margin-left: 6px; }
+#seek-results li[aria-selected="true"], #seek-results li:hover { background: var(--parch-200); box-shadow: inset 3px 0 0 var(--gilt-500); }
+#seek-results .none { font-family: var(--font-fell); font-style: italic; cursor: default; }
+
+#hint { position: fixed; left: 0; right: 0; bottom: 96px; margin: 0; text-align: center; font-style: italic; font-size: 17px; color: var(--ink-800); pointer-events: none; opacity: 0;
+  text-shadow: 0 0 6px var(--parch-200), 0 0 2px var(--parch-200); }
+#credit { position: fixed; right: 40px; bottom: 34px; font-style: italic; font-size: 12px; color: var(--parch-200); opacity: .85; pointer-events: none; text-shadow: 0 1px 1px var(--parch-char); }
+
+@media (max-width: 767px) {
+  .cartouche { top: 24px; left: 26px; padding: 8px 14px; }
+  .cartouche h1 { font-size: 16px; }
+  .cartouche p { display: none; }
+  #seek { bottom: 30px; width: auto; left: 28px; right: 28px; margin: 0; }
+  #seek-input { height: 48px; }
+  #hint { bottom: 88px; font-size: 16px; padding: 0 30px; }
+  #credit { right: 20px; bottom: 18px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hatch { animation: none; }
+}

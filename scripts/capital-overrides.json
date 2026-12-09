@@ -1,0 +1,9 @@
+{
+  "_note": "Hand-corrected capitals. Natural Earth lists several capitals for some countries, or none for a few. 'pick' chooses one of NE's capitals by name; 'point' adds a capital NE does not mark.",
+  "BOL": { "pick": "La Paz" },
+  "CIV": { "pick": "Yamoussoukro" },
+  "ZAF": { "pick": "Pretoria" },
+  "NRU": { "point": { "name": "Yaren", "lon": 166.9209, "lat": -0.5477, "pop": 1100 } },
+  "SSD": { "point": { "name": "Juba", "lon": 31.580026, "lat": 4.829975, "pop": 111975 } },
+  "PSE": { "point": { "name": "Ramallah", "lon": 35.206209, "lat": 31.902945, "pop": 24599 } }
+}

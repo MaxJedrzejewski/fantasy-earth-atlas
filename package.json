@@ -1,0 +1,44 @@
+{
+  "name": "fantasy-earth-atlas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The real world map painted as a burnt-edged fantasy campaign atlas.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "prebuild": "node scripts/lore-check.mjs",
+    "preview": "vite preview",
+    "data:geo": "node scripts/build-geo.mjs",
+    "data:realms": "node scripts/build-realms.mjs",
+    "lore:ingest": "node scripts/ingest-lore.mjs",
+    "lore:check": "node scripts/lore-check.mjs"
+  },
+  "dependencies": {
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@fontsource/im-fell-english": "^5.3.1",
+    "@fontsource/marcellus-sc": "^5.3.1",
+    "d3-ease": "^3.0.2",
+    "d3-geo": "^3.1.2",
+    "d3-geo-projection": "^4.0.1",
+    "d3-interpolate": "^3.0.2",
+    "d3-selection": "^3.0.1",
+    "d3-zoom": "^3.0.1",
+    "gsap": "^3.15.1",
+    "topojson-client": "^3.1.0"
+  },
+  "devDependencies": {
+    "@types/d3-ease": "^3.0.2",
+    "@types/d3-geo": "^3.1.1",
+    "@types/d3-selection": "^3.0.14",
+    "@types/d3-zoom": "^3.0.9",
+    "@types/geojson": "^7946.0.16",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
+    "mapshaper": "^0.8.21",
+    "topojson-server": "^3.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
