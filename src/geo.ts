@@ -19,6 +19,8 @@ export const lonX = (lon: number) => project(lon, 0)[0];
 
 export const realms = realmsJson as unknown as Record<string, Realm>;
 export const landmarks = landmarksJson as Landmark[];
+/** hand-inked art (transparent WebP) served from /public/art */
+export const ART = `${import.meta.env.BASE_URL}art/`;
 
 export interface Country {
   iso3: string;

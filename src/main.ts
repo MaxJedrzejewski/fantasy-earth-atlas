@@ -5,7 +5,7 @@ import './styles/lore.css';
 import { gsap } from 'gsap';
 import spriteSvg from './assets/landmarks.svg?raw';
 import { app, initStage, startLoop, renderAll, viewAt, setView, hitTest, lk } from './app';
-import { loadGeo, loadIntroCoast, BW, BH, project, type GeoData } from './geo';
+import { loadGeo, loadIntroCoast, BW, BH, project, landmarks, ART, type GeoData } from './geo';
 import { makeParchment, makeSea, makeHatch, makeGrain, deckleMask } from './render/textures';
 import { placePeaks, peaks } from './render/mountains';
 import { initLabels, drawLabels, labelIntro } from './render/labels';
@@ -21,7 +21,10 @@ import { openRealm, closeRealm, inkDrop, seekLandmark, resetWorld } from './unfu
 import { CONTINENTS } from './data/oceans';
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
-document.getElementById('sprite')!.innerHTML = spriteSvg;
+document.getElementById('sprite')!.innerHTML = spriteSvg.replaceAll('__ART__', ART);
+// warm the cache so the stamp-in at the end of the intro never waits on an image
+for (const f of ['castle', 'ship', 'cog', 'serpent', 'whale', 'banner-blank', 'compass']) new Image().src = `${ART}${f}.webp`;
+for (const lm of landmarks) new Image().src = `${ART}${lm.symbolId}.webp`;
 
 // ---------- paper, sea, frame (immediately) ----------
 const parchment = makeParchment();

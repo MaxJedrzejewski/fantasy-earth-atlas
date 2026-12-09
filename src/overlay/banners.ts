@@ -2,7 +2,7 @@
 import { gsap } from 'gsap';
 import { app, lk, level, toScreen } from '../app';
 import { obstacles, type Rect } from '../render/labels';
-import type { Country } from '../geo';
+import { ART, type Country } from '../geo';
 import { lmRects } from './landmarks';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -10,7 +10,7 @@ const H = 22;
 const FONT = 15;
 const CASTLE_H = 18;
 
-interface Banner { iso: string; el: HTMLDivElement; svg: SVGSVGElement; W: number; band: SVGPathElement; hi: SVGPathElement; endL: SVGEllipseElement; endR: SVGEllipseElement; flaps: SVGGElement; clip: SVGRectElement; castle: SVGGElement; p: number; shown: boolean }
+interface Banner { iso: string; el: HTMLDivElement; svg: SVGSVGElement; W: number; mid: SVGSVGElement; capL: SVGSVGElement; capR: SVGSVGElement; clip: SVGRectElement; castle: SVGGElement; p: number; shown: boolean }
 const pool = new Map<string, Banner>();
 export let bannerRects: { iso: string; rect: Rect }[] = [];
 let layer: HTMLElement;
@@ -29,12 +29,15 @@ function textW(name: string) {
   return measureCtx.measureText(name).width + FONT * 0.12 * (name.length - 1);
 }
 
-const castlePath = (x: number, y: number) => {
-  // three crenellated towers, centre tallest; 26 x 18, top-left at (x, y)
-  const t = (x0: number, w: number, top: number) =>
-    `M${x0} ${y + 18}V${y + top + 2}h${w / 5}v-2h${w / 5}v2h${w / 5}v-2h${w / 5}v2h${w / 5}V${y + 18}Z`;
-  return { left: t(x, 8, 5), mid: t(x + 8, 10, 0), right: t(x + 18, 8, 5) };
-};
+// The scroll is one hand-inked picture cut in three: two rolled ends and a stretchable middle.
+const SRC_W = 900, SRC_H = 290, CAP_SRC = 150;
+const BH_UNITS = H + 4;                       // drawn height of the scroll
+const CAP_W = (CAP_SRC / SRC_H) * BH_UNITS;   // drawn width of one rolled end
+const OVERLAP = 2;
+const CASTLE_W = 24, CASTLE_IMG_H = 22;
+
+const slice = (cls: string, vx: number, vw: number) =>
+  `<svg class="${cls}" viewBox="${vx} 0 ${vw} ${SRC_H}" preserveAspectRatio="none" overflow="hidden"><image href="${ART}banner-blank.webp" width="${SRC_W}" height="${SRC_H}"/></svg>`;
 
 function make(c: Country): Banner {
   const name = c.capital?.name ?? '';
@@ -49,35 +52,20 @@ function make(c: Country): Banner {
   svg.setAttribute('viewBox', `${-vw / 2} ${-H / 2 - 5} ${vw} ${vh}`);
   svg.setAttribute('aria-hidden', 'true');
   const cid = `bclip-${c.iso3}`;
-  const cp = castlePath(-13, H / 2 + 3);
-  const fy = -H / 2;
   svg.innerHTML = `
     <defs><clipPath id="${cid}"><rect x="${-W / 2}" y="${-H}" width="${W}" height="${H * 2}"/></clipPath></defs>
-    <g class="b-castle">
-      <path d="${cp.left}" fill="#e8c35a" stroke="#24160a" stroke-width="1"/>
-      <path d="${cp.right}" fill="#c99536" stroke="#24160a" stroke-width="1"/>
-      <path d="${cp.mid}" fill="#e8c35a" stroke="#24160a" stroke-width="1"/>
-      <path d="M-1 ${H / 2 + 21}h2v-4q-1-1.6-2 0z" fill="#24160a"/>
-      <path d="M-5 ${H / 2 + 21}V${H / 2 + 9}h1.6V${H / 2 + 21}ZM10.4 ${H / 2 + 21}V${H / 2 + 12}h2.4V${H / 2 + 21}ZM-10.6 ${H / 2 + 21}V${H / 2 + 12}h2.4V${H / 2 + 21}Z" fill="#8a6420" opacity=".7"/>
-      <circle cx="0" cy="${H / 2 + 21.5}" r="1.6" fill="none" stroke="#24160a" stroke-width="1"/>
-    </g>
-    <g class="b-flaps" fill="#8a6420" stroke="#4a3312" stroke-width="1" stroke-linejoin="round">
-      <path d="M${-W / 2 - 4} ${fy + 4}L${-W / 2 - 16} ${fy + 2}L${-W / 2 - 11} 0L${-W / 2 - 16} ${H / 2 + 6}L${-W / 2 - 4} ${H / 2 + 4}Z"/>
-      <path d="M${W / 2 + 4} ${fy + 4}L${W / 2 + 16} ${fy + 2}L${W / 2 + 11} 0L${W / 2 + 16} ${H / 2 + 6}L${W / 2 + 4} ${H / 2 + 4}Z"/>
-    </g>
-    <path class="b-band" fill="url(#giltBand)" stroke="#4a3312" stroke-width="1.2"/>
-    <path class="b-hi" fill="none" stroke="#f6e2a0" stroke-opacity=".6" stroke-width="1"/>
+    <g class="b-castle"><image href="${ART}castle.webp" x="${-CASTLE_W / 2}" y="${H / 2 + 21.5 - CASTLE_IMG_H}" width="${CASTLE_W}" height="${CASTLE_IMG_H}"/></g>
+    ${slice('b-mid', CAP_SRC, SRC_W - 2 * CAP_SRC)}
     <g clip-path="url(#${cid})"><text x="0" y="1" text-anchor="middle" dominant-baseline="central">${name}</text></g>
-    <ellipse class="b-end" cx="0" cy="0" rx="4" ry="${H / 2 + 1}" fill="url(#giltRoll)" stroke="#4a3312"/>
-    <ellipse class="b-end" cx="0" cy="0" rx="4" ry="${H / 2 + 1}" fill="url(#giltRoll)" stroke="#4a3312"/>`;
+    ${slice('b-capl', 0, CAP_SRC)}
+    ${slice('b-capr', SRC_W - CAP_SRC, CAP_SRC)}`;
   el.appendChild(svg);
   el.style.setProperty('--ox', `${vw / 2}px`);
   el.style.setProperty('--oy', `${H / 2 + 5 + H / 2 + 21.5}px`);
   layer.appendChild(el);
-  const ends = svg.querySelectorAll<SVGEllipseElement>('.b-end');
   const b: Banner = {
-    iso: c.iso3, el, svg, W, band: svg.querySelector('.b-band')!, hi: svg.querySelector('.b-hi')!, endL: ends[0], endR: ends[1],
-    flaps: svg.querySelector('.b-flaps')!, clip: svg.querySelector(`#${cid} rect`)!, castle: svg.querySelector('.b-castle')!, p: -1, shown: false,
+    iso: c.iso3, el, svg, W, mid: svg.querySelector('.b-mid')!, capL: svg.querySelector('.b-capl')!, capR: svg.querySelector('.b-capr')!,
+    clip: svg.querySelector(`#${cid} rect`)!, castle: svg.querySelector('.b-castle')!, p: -1, shown: false,
   };
   setProgress(b, 1);
   return b;
@@ -87,14 +75,15 @@ export function setProgress(b: Banner, p: number) {
   if (b.p === p) return;
   b.p = p;
   const w = b.W * p;
-  const h = H / 2;
-  b.band.setAttribute('d', `M${-w / 2},${-h} Q0,${-h - 2 * p} ${w / 2},${-h} L${w / 2},${h} Q0,${h + p} ${-w / 2},${h} Z`);
-  b.hi.setAttribute('d', `M${-w / 2 + 2},${-h + 2} Q0,${-h} ${w / 2 - 2},${-h + 2}`);
-  b.endL.setAttribute('cx', String(-w / 2));
-  b.endR.setAttribute('cx', String(w / 2));
+  const y = String(-BH_UNITS / 2);
+  const place = (e: SVGSVGElement, x: number, width: number) => {
+    e.setAttribute('x', x.toFixed(2)); e.setAttribute('y', y); e.setAttribute('width', width.toFixed(2)); e.setAttribute('height', String(BH_UNITS));
+  };
+  place(b.mid, -w / 2, Math.max(0.01, w));
+  place(b.capL, -w / 2 + OVERLAP - CAP_W, CAP_W);
+  place(b.capR, w / 2 - OVERLAP, CAP_W);
   b.clip.setAttribute('x', String(-w / 2));
   b.clip.setAttribute('width', String(w));
-  b.flaps.style.opacity = String(Math.max(0, (p - 0.75) / 0.25));
 }
 
 export function getBanner(c: Country) {
